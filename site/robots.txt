@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kwazithina.co.za/sitemap.xml

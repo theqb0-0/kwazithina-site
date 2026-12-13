@@ -1,0 +1,136 @@
+# Pages CMS (https://app.pagescms.org): a simple editor for the books, news, events and gallery.
+media:
+  - name: covers
+    label: Book covers
+    input: site/assets/covers
+    output: /assets/covers
+    extensions: [jpg, jpeg, png, webp]
+  - name: gallery
+    label: Gallery photos
+    input: site/assets/gallery
+    output: /assets/gallery
+    extensions: [jpg, jpeg, png, webp]
+content:
+  - name: books
+    label: Books
+    type: file
+    path: site/content/books.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: author
+        label: Author (or "Compiled by ...")
+        type: string
+      - name: category
+        label: Shelf
+        type: select
+        options:
+          values:
+            - { value: teen, label: Teen anthologies }
+            - { value: fiction, label: Fiction }
+            - { value: nonfiction, label: Real life and memoir }
+            - { value: poetry, label: Poetry }
+      - name: format
+        label: Format (for example Paperback, or eBook)
+        type: string
+      - name: price
+        label: Price in rand (numbers only)
+        type: number
+      - name: sale_price
+        label: Sale price in rand (leave empty if not on sale)
+        type: number
+      - name: description
+        label: About the book (two or three plain sentences)
+        type: text
+      - name: cover
+        label: Cover picture
+        type: image
+        options:
+          media: covers
+      - name: buy_link
+        label: Paystack link for this book (leave empty to use "Order on WhatsApp")
+        type: string
+      - name: featured
+        label: Show on the home page (pick up to four)
+        type: boolean
+  - name: news
+    label: News and press
+    type: file
+    path: site/content/news.json
+    format: json
+    list: true
+    fields:
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: title
+        label: Headline
+        type: string
+        required: true
+      - name: summary
+        label: Summary (one or two sentences)
+        type: text
+      - name: link
+        label: Link (a full https:// address, or a page on this site such as /books/)
+        type: string
+      - name: link_label
+        label: Link text (for example "Read on Pondoland Times")
+        type: string
+  - name: events
+    label: Upcoming events
+    type: file
+    path: site/content/events.json
+    format: json
+    list: true
+    fields:
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: title
+        label: Event name
+        type: string
+        required: true
+      - name: place
+        label: Town or venue
+        type: string
+      - name: details
+        label: Short description
+        type: text
+      - name: link
+        label: Registration or ticket link (optional, full https:// address)
+        type: string
+  - name: gallery
+    label: Gallery albums
+    type: file
+    path: site/content/gallery.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Album name (for example Funda Mpondo 2025)
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: place
+        label: Place (optional)
+        type: string
+      - name: photos
+        label: Photos
+        type: image
+        options:
+          media: gallery
+          multiple: true

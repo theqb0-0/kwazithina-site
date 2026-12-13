@@ -1,0 +1,11 @@
+{
+  // Cloudflare settings for the KwaziThina Publishers website.
+  // Everything in the "site" folder is published as it is. There is no build step.
+  "name": "kwazithina",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
