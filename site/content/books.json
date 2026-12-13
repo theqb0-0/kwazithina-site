@@ -1,5 +1,17 @@
 [
   {
+    "title": "Bank Your Story",
+    "author": "Nomawele Njongo",
+    "category": "nonfiction",
+    "format": "Paperback",
+    "price": 350,
+    "sale_price": null,
+    "featured": true,
+    "description": "Connecting African narratives with the philosophy of wealth: why your story is more valuable than you think, and how to own it.",
+    "cover": "/assets/covers/bank-your-story.jpg",
+    "buy_link": "https://paystack.com/buy/bankyourstory"
+  },
+  {
     "title": "Abortion by The Womb of Democracy",
     "author": "Nomawele Njongo",
     "category": "nonfiction",
@@ -8,43 +20,43 @@
     "sale_price": 200,
     "featured": true,
     "description": "Nomawele's own story of the abuse of power she faced at Parliament when she was 21, of speaking out, and of what it cost her. A book for anyone who has been told to stay quiet.",
-    "cover": "",
+    "cover": "/assets/covers/abortion-by-the-womb-of-democracy.jpg",
     "buy_link": ""
   },
   {
     "title": "African Teen Soul: The Africa We Want",
-    "author": "Compiled by Nomawele Njongo",
+    "author": "Compiled by Nomawele Njongo. Edited by Prof. Faith Ben-Daniels",
     "category": "teen",
     "format": "Paperback",
     "price": 100,
     "featured": true,
     "description": "Twenty-five teenagers from across Africa describe the Africa they want to live in. The fourth book in our African Teen Soul series.",
     "sale_price": null,
-    "cover": "",
+    "cover": "/assets/covers/african-teen-soul-the-africa-we-want.jpg",
     "buy_link": ""
   },
   {
     "title": "L'Afrique que nous voulons",
-    "author": "ATABI writers, French edition",
+    "author": "Compiled by Nomawele Njongo. Edited by Justical Gyan",
     "category": "teen",
     "format": "Paperback",
     "price": 100,
-    "featured": true,
+    "featured": false,
     "description": "Our first book in French: 25 stories by young African writers from the 2024 Africa Teen Authors Book Initiative.",
     "sale_price": null,
-    "cover": "",
+    "cover": "/assets/covers/lafrique-que-nous-voulons.jpg",
     "buy_link": ""
   },
   {
     "title": "Memoirs of a Teen",
-    "author": "",
+    "author": "Kwazi Njongo",
     "category": "nonfiction",
     "format": "Paperback",
     "price": 140,
     "featured": true,
     "description": "Kwazi Njongo's story of growing up in Luqoqweni village in the Eastern Cape, winning spelling and quiz competitions, and chasing goals with faith and hard work.",
     "sale_price": null,
-    "cover": "",
+    "cover": "/assets/covers/memoirs-of-a-teen.jpg",
     "buy_link": ""
   },
   {
@@ -56,7 +68,7 @@
     "description": "Teen writers from six African countries on how social media shapes their lives, the good and the bad, and what they learned.",
     "sale_price": null,
     "featured": false,
-    "cover": "",
+    "cover": "/assets/covers/african-teen-soul-social-media.jpg",
     "buy_link": ""
   },
   {
@@ -68,19 +80,19 @@
     "description": "The eBook edition of the second African Teen Soul anthology, about teenagers and social media.",
     "sale_price": null,
     "featured": false,
-    "cover": "",
+    "cover": "/assets/covers/african-teen-soul-social-media.jpg",
     "buy_link": ""
   },
   {
     "title": "African Teen Soul (eBook)",
-    "author": "ATABI 2021 writers",
+    "author": "Compiled by Nomawele Njongo. Edited by Faith Ben-Daniels and Kyle Allan",
     "category": "teen",
     "format": "eBook",
     "price": 100,
     "description": "Our first teen anthology: 25 teenagers from Nigeria, Ghana, South Africa, Zimbabwe and Lesotho on growing up during the pandemic.",
     "sale_price": null,
     "featured": false,
-    "cover": "",
+    "cover": "/assets/covers/african-teen-soul-2021.jpg",
     "buy_link": ""
   },
   {
@@ -92,7 +104,7 @@
     "sale_price": 80,
     "description": "A novel drawn from real social and economic struggles in Africa, and a call to break free from modern economic slavery.",
     "featured": false,
-    "cover": "",
+    "cover": "/assets/covers/enslaved-mind-liberty.jpg",
     "buy_link": ""
   },
   {
@@ -104,31 +116,31 @@
     "description": "A plain introduction to how money works, what cryptocurrency is and how blockchain works. Written for complete beginners.",
     "sale_price": null,
     "featured": false,
-    "cover": "",
+    "cover": "/assets/covers/crypto-basics.jpg",
     "buy_link": ""
   },
   {
     "title": "Ensnare",
-    "author": "",
+    "author": "Ukeme Okon",
     "category": "fiction",
     "format": "Paperback",
     "price": 200,
     "sale_price": 160,
     "description": "Janet's past comes back when an old lover returns to blackmail her, just as her new life with her fiance begins. A gripping story about trust and danger.",
     "featured": false,
-    "cover": "",
+    "cover": "/assets/covers/ensnare.jpg",
     "buy_link": ""
   },
   {
     "title": "I Dare You To Love",
-    "author": "",
+    "author": "Yanga Pato",
     "category": "fiction",
     "format": "Paperback",
     "price": 150,
     "sale_price": 100,
     "description": "A first-year university student falls hard in her first love, and learns that the man she trusted is not who he seemed.",
     "featured": false,
-    "cover": "",
+    "cover": "/assets/covers/i-dare-you-to-love.jpg",
     "buy_link": ""
   },
   {
@@ -145,26 +157,26 @@
   },
   {
     "title": "Love Child",
-    "author": "",
+    "author": "Mziwoxolo Dano",
     "category": "nonfiction",
     "format": "Paperback",
     "price": 220,
     "sale_price": 180,
     "description": "Inspired by true events: two young people in a small Eastern Cape town face an unplanned pregnancy and raise a child with cerebral palsy with love.",
     "featured": false,
-    "cover": "",
+    "cover": "/assets/covers/love-child.jpg",
     "buy_link": ""
   },
   {
     "title": "Wars Within",
-    "author": "",
+    "author": "Thina Njongo",
     "category": "nonfiction",
     "format": "Paperback",
     "price": 140,
     "sale_price": 100,
     "description": "The hidden struggles teenagers carry, written to help parents understand them, with the mistakes that hurt young people and why good company matters.",
     "featured": false,
-    "cover": "",
+    "cover": "/assets/covers/wars-within.jpg",
     "buy_link": ""
   },
   {
@@ -189,6 +201,42 @@
     "description": "Poems about social justice and cultural diversity, drawn from the writer's time as a volunteer in South Africa.",
     "featured": false,
     "cover": "",
+    "buy_link": ""
+  },
+  {
+    "title": "Zagqotsa Iincwadi",
+    "author": "Zongezile Matshoba",
+    "category": "fiction",
+    "format": "Paperback, isiXhosa",
+    "price": null,
+    "sale_price": null,
+    "featured": false,
+    "description": "A children's story in isiXhosa about books that flee a burning library, and why reading matters.",
+    "cover": "/assets/covers/zagqotsa-iincwadi.jpg",
+    "buy_link": ""
+  },
+  {
+    "title": "Imivila Yemphilo",
+    "author": "Fortune Andile Mgwenya",
+    "category": "fiction",
+    "format": "Paperback",
+    "price": null,
+    "sale_price": null,
+    "featured": false,
+    "description": "A collection of short stories about young lives.",
+    "cover": "/assets/covers/imivila-yemphilo.jpg",
+    "buy_link": ""
+  },
+  {
+    "title": "I'm Not in Love, But Ovulating",
+    "author": "Noluvuyo Gqadu. Foreword by Dr Lebohang Liepollo Pheko",
+    "category": "nonfiction",
+    "format": "Paperback",
+    "price": null,
+    "sale_price": null,
+    "featured": false,
+    "description": "A funny, honest memoir about hormones, healing, culture and the inconvenient timing of falling for someone.",
+    "cover": "/assets/covers/im-not-in-love-but-ovulating.jpg",
     "buy_link": ""
   }
 ]

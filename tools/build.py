@@ -280,7 +280,7 @@ def home():
 
 <section class="sec-tight"><div class="wrap"><div class="stats">
 <div class="stat" data-rv><b>2019</b><span>The year KTP began, with our founder's own book</span></div>
-<div class="stat" data-rv><b>16</b><span>Books in our shop, in print and as eBooks</span></div>
+<div class="stat" data-rv><b>20</b><span>Books in our shop, in print and as eBooks</span></div>
 <div class="stat" data-rv><b>30</b><span>Countries our 2024 teen writing programme drew entries from</span></div>
 <div class="stat" data-rv><b>89</b><span>Learners who wrote a book in our first school project</span></div>
 </div></div></section>
@@ -414,7 +414,7 @@ def authors():
 <div>{ph("author-nomawele", "Portrait of Nomawele Njongo", "", ";aspect-ratio:4/5")}</div>
 <div><p class="kicker">Founder and author</p><h2 class="mt-s">Nomawele Njongo</h2>
 <p class="lead mt-s">An award-winning author and a proud storyteller of Africa's heritage.</p>
-<p>Nomawele founded KwaziThina Publishers in 2019 with her autobiography, <em>Abortion by The Womb of Democracy</em>, now in its second edition. She also wrote <em>Enslaved Mind Liberty</em> and <em>Crypto Basics</em>, compiles the African Teen Soul anthologies and curates the Funda Mpondo Literary Festival.</p>
+<p>Nomawele founded KwaziThina Publishers in 2019 with her autobiography, <em>Abortion by The Womb of Democracy</em>, now in its second edition. She also wrote <em>Bank Your Story</em>, <em>Enslaved Mind Liberty</em> and <em>Crypto Basics</em>, compiles the African Teen Soul anthologies and curates the Funda Mpondo Literary Festival.</p>
 <blockquote class="quote mt-m" style="font-size:22px">"A compelling David-and-Goliath story of our lifetime that should be told to girls in primary and high school."<footer class="quote-by muted">Vytjie Mentor, former ANC MP and Caucus Chair</footer></blockquote>
 <div class="btns mt-m"><a class="btn btn-blue" href="/books/">Her books {ic("arrow")}</a></div></div>
 </div>
@@ -423,10 +423,10 @@ def authors():
 <div class="sec-head"><div><p class="kicker">Our authors</p><h2>More KTP authors</h2></div></div>
 <div class="cards three">
 <article class="card" data-rv>{ph("author-kwazi", "Kwazi Njongo", "", ";aspect-ratio:1/1;margin-bottom:16px")}<h3>Kwazi Njongo</h3><p class="muted"><em>Memoirs of a Teen</em> tells his story of growing up in Luqoqweni and winning spelling and quiz competitions. He published as a teenager, and KTP is named after him and his brother.</p></article>
-<article class="card" data-rv>{ph("author-thina", "Thina Njongo", "", ";aspect-ratio:1/1;margin-bottom:16px")}<h3>Thina Njongo</h3><p class="muted">Published as a teenager alongside his brother, which inspired the KwaziThina name. {todo("Thina's book and a line about him")}</p></article>
+<article class="card" data-rv>{ph("author-thina", "Thina Njongo", "", ";aspect-ratio:1/1;margin-bottom:16px")}<h3>Thina Njongo</h3><p class="muted">Author of <em>Wars Within</em>, about the battles teenagers fight inside and how parents can understand them. He published as a teenager, and KTP carries his name too.</p></article>
 <article class="card" data-rv>{ph("author-asive", "Asive", "", ";aspect-ratio:1/1;margin-bottom:16px")}<h3>Asive {todo("surname")}</h3><p class="muted">{todo("A line about Asive and her book")}</p></article>
 </div>
-<p class="mt-m muted">Our shelf also carries poetry by Chenoa, novels and real-life stories by South African writers, and more than a hundred young writers from the African Teen Soul anthologies.</p>
+<p class="mt-m muted">Our shelf also carries Ukeme Okon, Yanga Pato, Mziwoxolo Dano, Zongezile Matshoba, Fortune Andile Mgwenya, Noluvuyo Gqadu, poetry by Chenoa, and more than a hundred young writers from the African Teen Soul anthologies.</p>
 </div></section>
 {cta_band("sec-ink", "Become a KTP author", "Join the African writers shaping the true story of Africa.", "Publish my book", "/publish/")}'''
     return page("/authors/", "Authors", "Meet the authors of KwaziThina Publishers, led by founder and award-winning author Nomawele Njongo.", body)
