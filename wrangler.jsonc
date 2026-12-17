@@ -1,6 +1,7 @@
 {
   // Cloudflare settings for the KwaziThina Publishers website.
-  // Everything in the "site" folder is published as it is. There is no build step.
+  // The "site" folder is published. Set the Cloudflare build command to: python3 tools/build.py
+  // (it turns the books, authors, news and gallery in site/content into pages).
   "name": "kwazithina",
   "compatibility_date": "2026-11-01",
   "assets": {

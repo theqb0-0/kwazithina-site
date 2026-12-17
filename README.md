@@ -7,57 +7,35 @@ The new website for kwazithina.co.za. It is a plain website made of ordinary fil
 | Path | What it is |
 | --- | --- |
 | `site/` | The website itself. Everything in here is what visitors see. |
-| `site/index.html` | The home page. |
-| `site/publish/`, `books/`, `authors/`, `initiatives/`, `about/`, `gallery/`, `news/`, `contact/`, `privacy/` | The other pages, one folder each. |
-| `site/initiatives/atabi/`, `funda-mpondo/`, `esigela/`, `lit-gala/` | One page per programme. |
-| `site/content/books.json` | The books, prices and buy links. Edit with Pages CMS. |
-| `site/content/news.json`, `events.json`, `gallery.json` | News, upcoming events and photo albums. Edit with Pages CMS. |
-| `site/assets/photos/` | The photos used in the page design (see the list below). |
-| `site/assets/covers/` | Book covers, uploaded through Pages CMS. |
-| `site/assets/gallery/` | Gallery photos, uploaded through Pages CMS. |
-| `site/assets/css/site.css`, `site/assets/js/site.js` | The look and the small bits of interaction. |
-| `site/_redirects` | Sends the old WordPress addresses to the new pages, so old links keep working. |
-| `tools/build.py` | Rebuilds the pages from one template (shared header, footer, menu). Only Claude or a developer needs this. |
-| `tools/photos.py` | Shrinks photos to web size before they go into `site/assets/photos/`. |
-| `wrangler.jsonc` | Tells Cloudflare to publish the `site` folder. |
+| `site/content/*.json` | Books, authors, news, events, gallery albums and partners. Edit them in Pages CMS. |
+| `tools/build.py` | Turns the content files into pages (one page per book, author and news story). Cloudflare runs it on every change. |
+| `site/assets/photos/` | Photos used in the page design. A missing photo shows the brand pattern and its file name. |
+| `site/assets/covers/`, `authors/`, `gallery/`, `partners/` | Book covers, author photos, gallery photos and partner logos, uploaded through Pages CMS. |
+| `site/assets/css/site.css`, `site/assets/js/site.js` | The look, and small extras (filters, photo viewer, form sending). Every page works without the script. |
+| `site/_redirects` | Old addresses (WordPress and the first version of this site) sent to their new pages. |
 | `.pages.yml` | Settings for the Pages CMS editor. |
 
-Files starting with a dot (`.pages.yml`, `.gitignore`) are hidden on Mac and Windows. On a Mac, press Cmd + Shift + . in Finder to see them.
+## Site map
 
-## Photos: the names the design looks for
+Home, About KTP, Publishing, Our Books (+ one page per book), Our Authors (+ one page per author), Literary Development (ATABI, Funda Mpondo with Research Day, Esigela SA and the IsiMpondo Language Board section, KTP Lit Gala), News & Insights (+ one page per story), Gallery, Contact, Privacy.
 
-Every photo in the design is a "slot". Until a photo with the right name is in `site/assets/photos/`, the slot shows the brand pattern and a small label with the file name it is waiting for. Drop in a JPG with that exact name and it appears.
+## Still to confirm with KTP
 
-| File name | Where it shows | Best shape |
-| --- | --- | --- |
-| `home-1.jpg`, `home-2.jpg` | Home: inside the red K and blue T tiles (shown in red and blue) | Square, a face or a crowd |
-| `home-3.jpg` | Home: inside the yellow P tile | Upright |
-| `founder-wide.jpg` | Home and About: big photo behind the founder section | Wide, Nomawele on one side |
-| `reel-1.jpg` to `reel-8.jpg` | Home: the moving strip of event photos | Landscape |
-| `atabi.jpg`, `funda-mpondo.jpg`, `esigela.jpg`, `lit-gala.jpg` | Programme cards and programme pages | Landscape (cards) |
-| `lit-gala-2.jpg` | Lit Gala page: second gala | Landscape |
-| `publish.jpg` | Publish page: "Who it's for" | Upright |
-| `books.jpg` | Books page: "How buying works" | Landscape |
-| `about.jpg` | About page, beside the timeline | Upright |
-| `author-nomawele.jpg`, `author-kwazi.jpg`, `author-thina.jpg`, `author-asive.jpg` | Authors page | Upright or square |
-| `publish-hero.jpg`, `books-hero.jpg`, `authors-hero.jpg`, `initiatives-hero.jpg`, `atabi-hero.jpg`, `funda-hero.jpg`, `esigela-hero.jpg`, `gala-hero.jpg`, `about-hero.jpg`, `gallery-hero.jpg`, `news-hero.jpg`, `contact-hero.jpg`, `privacy-hero.jpg` | The big coloured banner at the top of each page (the photo sits behind a colour wash) | Wide |
+Search the built pages for `class="todo"` to find the yellow marks.
 
-Before launch, if some slots still have no photo, hide the little file-name labels by adding this line to the end of `site/assets/css/site.css`: `.ph-label{display:none}`.
-
-## Still to fill in
-
-Search the site for `class="todo"` to find each one. They show as yellow boxes on the page.
-
-- Package prices (Publish page).
-- Thina's book and a line about him; Asive's surname, a line about her and her book (Authors page).
-- Funda Mpondo: the 2024 theme and the next festival's dates and venue.
-- Books: authors for Ensnare, I Dare You To Love, The Beginning Of An End, Love Child, Wars Within and Memoirs of a Teen; covers for every book; whether "White Only" and "Whites Only" are two editions or one book.
-- Contact form key (see below).
+- The official name of "Ben Mali" (Literary Development, schools list).
+- Funda Mpondo's 2024 theme.
+- Approved biographies and photos for every author except Nomawele.
+- The DSAC certificate photo (`site/assets/photos/dsac-certificate.jpg`).
+- Partner groups, and permission for each logo.
+- Publishing terms wording (what's included, what costs extra, the 90-day conditions).
+- Whether "White Only" and "Whites Only" are two books, and who wrote "The Beginning Of An End".
+- Web3Forms key, and Paystack links for each book.
 
 ## Putting it online (one time)
 
 1. **GitHub.** The code lives in the private repository `kwazithina-site`.
-2. **Cloudflare.** At dash.cloudflare.com, open "Workers & Pages", choose Create, then "Import a repository", pick `kwazithina-site`. Leave the build command empty and keep the deploy command as `npx wrangler deploy`. Press Deploy. You get a test address ending in `workers.dev` to check everything.
+2. **Cloudflare.** At dash.cloudflare.com, open "Workers & Pages", choose Create, then "Import a repository", pick `kwazithina-site`. Set the build command to `python3 tools/build.py` and keep the deploy command as `npx wrangler deploy`. Press Deploy. You get a test address ending in `workers.dev` to check everything.
 3. **Moving the domain (last).** Only after the site is checked and the email plan is decided:
    1. Add `kwazithina.co.za` to Cloudflare (Free plan). Cloudflare shows two nameservers.
    2. Transfer the domain from the old developer to your own registrar (for example HostAfrica). For .co.za the new registrar sends the request, the registrant approves it by email, and the old developer accepts.

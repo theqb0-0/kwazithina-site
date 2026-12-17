@@ -1,44 +1,86 @@
 [
   {
+    "slug": "dsac-publishing-hub-recognition",
+    "date": "2026-11-27",
+    "category": "recognition",
+    "title": "KTP recognised as a participating publisher in the DSAC Publishing Hub",
+    "summary": "KwaziThina Publishers received a Certificate of Acknowledgement for its role in the Department of Sport, Arts and Culture Publishing Hub, at a ceremony in Pretoria.",
+    "body": "KwaziThina Publishers was one of the participating publishers in the Department of Sport, Arts and Culture (DSAC) Publishing Hub. The Hub brought together 11 publishers, who produced 20 books between them.\n\nKTP's titles in the Hub are Zagqotsa Iincwadi by Zongezile Matshoba and Imivila Yemphilo by Fortune Andile Mgwenya.\n\nKTP received a Certificate of Acknowledgement for its role as a participating publisher at the recognition ceremony, held on 27 November 2026 in Pretoria.",
+    "image": "/assets/covers/zagqotsa-iincwadi.jpg",
+    "image_alt": "Cover of Zagqotsa Iincwadi, one of KTP's titles in the DSAC Publishing Hub",
+    "link": "",
+    "link_label": ""
+  },
+  {
+    "slug": "mukurukuru-media-feature",
     "date": "2026-08-23",
+    "category": "feature",
     "title": "Our story, told by Mukurukuru Media",
     "summary": "Journalist Olga Mulaudzi tells how Funda Mpondo grew from a whiteboard idea and R3,000 in 2022 into a four-day international festival, and how KwaziThina began.",
+    "body": "Mukurukuru Media journalist Olga Mulaudzi wrote about Nomawele Njongo and the growth of Funda Mpondo, from an idea on a whiteboard and R3,000 in 2022 into a four-day international literary festival in Lusikisiki. The article also tells how KwaziThina Publishers began.",
+    "image": "/assets/gallery/funda-signing.jpg",
+    "image_alt": "Nomawele Njongo signing a copy of Bank Your Story",
     "link": "https://mukurukurumedia.co.za/nomawele-njongos-vision-powers-mpondolands-global-literary-stage/",
     "link_label": "Read on Mukurukuru Media"
   },
   {
+    "slug": "funda-mpondo-2025-bridges-generations",
     "date": "2025-07-04",
+    "category": "festival",
     "title": "Funda Mpondo's 4th edition bridges generations",
     "summary": "The festival ran on 3 and 4 September 2025 at the Lusikisiki Health Resource Centre, with Dr Gcina Mhlophe leading the My Grandmother's Story session.",
-    "link": "/initiatives/funda-mpondo/",
-    "link_label": "About the festival"
+    "body": "The 4th Funda Mpondo International Literary Festival took place on 3 and 4 September 2025 at the Lusikisiki Health Resource Centre, under the theme Bridging Generations Through Tales of the Past, Present and Future.\n\nDr Gcina Mhlophe led the My Grandmother's Story session.",
+    "image": "/assets/gallery/funda-panel.jpg",
+    "image_alt": "A panel discussion on the Funda Mpondo stage",
+    "link": "/literary-development/funda-mpondo/",
+    "link_label": "About Funda Mpondo"
   },
   {
+    "slug": "pondoland-times-festival-feature",
     "date": "2025-07-03",
+    "category": "festival",
     "title": "Pondoland Times features the festival",
     "summary": "Pondoland Times wrote about the 4th Funda Mpondo Literary Festival, its storytelling programme and its partners.",
+    "body": "Pondoland Times covered the 4th Funda Mpondo Literary Festival, its storytelling programme and the partners behind it.",
+    "image": "/assets/gallery/funda-performers.jpg",
+    "image_alt": "Performers at the Funda Mpondo festival",
     "link": "https://pondolandtimes.co.za/funda-mpondo-literary-festival-to-bridge-generations-through-storytelling-in-4th-edition/",
     "link_label": "Read on Pondoland Times"
   },
   {
+    "slug": "publishd-afrika-magazine",
     "date": "2025-07-03",
-    "title": "We're in Publish'd Afrika magazine",
+    "category": "feature",
+    "title": "Funda Mpondo in Publish'd Afrika magazine",
     "summary": "Publish'd Afrika featured the festival and its work to keep oral traditions alive.",
+    "body": "Publish'd Afrika magazine featured Funda Mpondo and its work to keep African oral traditions alive.",
+    "image": "/assets/gallery/funda-women-banner.jpg",
+    "image_alt": "Women in Mpondo dress at the Funda Mpondo backdrop",
     "link": "https://publishdafrika.com/wp-content/uploads/2024/08/publishd-afrika-mag-sep-2024-issue.pdf",
-    "link_label": "Read the magazine"
+    "link_label": "Read the magazine (PDF)"
   },
   {
+    "slug": "atabi-2025-one-africa-many-voices",
     "date": "2025-01-30",
+    "category": "programme",
     "title": "Teen writers: One Africa, Many Voices",
     "summary": "ATABI invited African teens aged 13 to 19 to send a true story of up to 1,500 words, in English or French.",
-    "link": "/initiatives/atabi/",
+    "body": "The Africa Teen Authors Book Initiative (ATABI) opened its 2025 round under the theme One Africa, Many Voices. African teenagers aged 13 to 19, living in Africa or in the diaspora, were invited to send one true, unpublished story of up to 1,500 words, in English or French.",
+    "image": "/assets/gallery/schools-literacy4life.jpg",
+    "image_alt": "Nomawele Njongo with learners holding their books",
+    "link": "/literary-development/atabi/",
     "link_label": "About ATABI"
   },
   {
+    "slug": "atabi-2024-two-anthologies",
     "date": "2024-12-09",
+    "category": "book-release",
     "title": "Two anthologies, in English and French",
     "summary": "ATABI 2024 drew 164 entries from 30 countries. Fifty were published: 25 in English and 25 in our first French edition.",
-    "link": "/books/",
-    "link_label": "See the books"
+    "body": "ATABI 2024, on the theme The Africa We Want, drew 164 entries from 30 African countries and the diaspora. Fifty stories were published: 25 in African Teen Soul: The Africa We Want, and 25 in L'Afrique que nous voulons, KTP's first book in French.",
+    "image": "/assets/covers/african-teen-soul-the-africa-we-want.jpg",
+    "image_alt": "Cover of African Teen Soul: The Africa We Want",
+    "link": "/books/african-teen-soul-the-africa-we-want/",
+    "link_label": "See the book"
   }
 ]

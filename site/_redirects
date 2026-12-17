@@ -1,3 +1,18 @@
+# Pages that moved in the December 2026 restructure
+/publish /publishing/ 301
+/publish/ /publishing/ 301
+/initiatives /literary-development/ 301
+/initiatives/ /literary-development/ 301
+/initiatives/atabi/ /literary-development/atabi/ 301
+/initiatives/funda-mpondo/ /literary-development/funda-mpondo/ 301
+/initiatives/esigela/ /literary-development/funda-mpondo/#esigela 301
+/initiatives/lit-gala/ /literary-development/lit-gala/ 301
+/initiatives/atabi /literary-development/atabi/ 301
+/initiatives/funda-mpondo /literary-development/funda-mpondo/ 301
+/initiatives/lit-gala /literary-development/lit-gala/ 301
+/initiatives/esigela /literary-development/funda-mpondo/#esigela 301
+/initiatives/* /literary-development/ 301
+
 # Old WordPress addresses, sent to their new pages so old links and Google results still work
 /about-us /about/ 301
 /about-us/ /about/ 301
@@ -12,16 +27,16 @@
 /2025/* /news/ 301
 /2026/* /news/ 301
 /category/* /news/ 301
-/our-events-and-initiatives /initiatives/ 301
-/our-events-and-initiatives/ /initiatives/ 301
-/funda-mpondo-literary-festival /initiatives/funda-mpondo/ 301
-/funda-mpondo-literary-festival/ /initiatives/funda-mpondo/ 301
-/esigela-sa-learners-book-initiative /initiatives/esigela/ 301
-/esigela-sa-learners-book-initiative/ /initiatives/esigela/ 301
-/ktp-lit-gala /initiatives/lit-gala/ 301
-/ktp-lit-gala/ /initiatives/lit-gala/ 301
-/the-africa-teen-authors-book-initiative-atabi /initiatives/atabi/ 301
-/the-africa-teen-authors-book-initiative-atabi/ /initiatives/atabi/ 301
+/our-events-and-initiatives /literary-development/ 301
+/our-events-and-initiatives/ /literary-development/ 301
+/funda-mpondo-literary-festival /literary-development/funda-mpondo/ 301
+/funda-mpondo-literary-festival/ /literary-development/funda-mpondo/ 301
+/esigela-sa-learners-book-initiative /literary-development/funda-mpondo/#esigela 301
+/esigela-sa-learners-book-initiative/ /literary-development/funda-mpondo/#esigela 301
+/ktp-lit-gala /literary-development/lit-gala/ 301
+/ktp-lit-gala/ /literary-development/lit-gala/ 301
+/the-africa-teen-authors-book-initiative-atabi /literary-development/atabi/ 301
+/the-africa-teen-authors-book-initiative-atabi/ /literary-development/atabi/ 301
 /shop /books/ 301
 /shop/ /books/ 301
 /shop/* /books/ 301

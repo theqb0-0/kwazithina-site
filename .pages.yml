@@ -1,15 +1,26 @@
-# Pages CMS (https://app.pagescms.org): a simple editor for the books, news, events and gallery.
+# Pages CMS (https://app.pagescms.org): the editor for books, authors, news, events, the gallery and partners.
+# Every save starts a Cloudflare build (python3 tools/build.py), which turns these files into pages.
 media:
   - name: covers
     label: Book covers
     input: site/assets/covers
     output: /assets/covers
     extensions: [jpg, jpeg, png, webp]
+  - name: authors
+    label: Author photos
+    input: site/assets/authors
+    output: /assets/authors
+    extensions: [jpg, jpeg, png, webp]
   - name: gallery
-    label: Gallery photos
+    label: Gallery and news photos
     input: site/assets/gallery
     output: /assets/gallery
     extensions: [jpg, jpeg, png, webp]
+  - name: partners
+    label: Partner logos
+    input: site/assets/partners
+    output: /assets/partners
+    extensions: [png, svg, jpg, webp]
 content:
   - name: books
     label: Books
@@ -18,71 +29,99 @@ content:
     format: json
     list: true
     fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: author
-        label: Author (or "Compiled by ...")
-        type: string
+      - { name: title, label: Title, type: string, required: true }
+      - { name: slug, label: "Web address (lowercase, dashes, e.g. bank-your-story). Don't change it once the book is live.", type: string }
+      - { name: author, label: Author line as printed (e.g. Compiled by Nomawele Njongo), type: string }
+      - { name: author_pages, label: "Author page ids, separated by commas (e.g. nomawele-njongo)", type: string }
       - name: category
-        label: Shelf
+        label: Category
         type: select
         options:
           values:
-            - { value: teen, label: Teen anthologies }
             - { value: fiction, label: Fiction }
-            - { value: nonfiction, label: Real life and memoir }
+            - { value: nonfiction, label: Non-fiction }
+            - { value: memoir, label: Memoir }
             - { value: poetry, label: Poetry }
+            - { value: children, label: "Children's books" }
+            - { value: teen, label: Teen anthologies }
       - name: format
-        label: Format (for example Paperback, or eBook)
-        type: string
-      - name: price
-        label: Price in rand (numbers only)
-        type: number
-      - name: sale_price
-        label: Sale price in rand (leave empty if not on sale)
-        type: number
-      - name: description
-        label: About the book (two or three plain sentences)
-        type: text
-      - name: cover
-        label: Cover picture
-        type: image
+        label: Format
+        type: select
         options:
-          media: covers
-      - name: buy_link
-        label: Paystack link for this book (leave empty to use "Order on WhatsApp")
-        type: string
-      - name: featured
-        label: Show on the home page (pick up to four)
-        type: boolean
+          values:
+            - { value: print, label: Print }
+            - { value: ebook, label: eBook }
+      - { name: edition, label: "Edition note (optional, e.g. 2nd edition)", type: string }
+      - { name: language, label: Language, type: string }
+      - { name: isbn, label: ISBN, type: string }
+      - name: status
+        label: Availability
+        type: select
+        options:
+          values:
+            - { value: available, label: Available }
+            - { value: enquire, label: Price on request }
+            - { value: coming-soon, label: Coming soon }
+            - { value: out-of-stock, label: Out of stock }
+      - { name: price, label: Price in rand (numbers only), type: number }
+      - { name: sale_price, label: Sale price in rand (leave empty if not on sale), type: number }
+      - { name: description, label: About the book, type: text }
+      - { name: cover, label: Cover, type: image, options: { media: covers } }
+      - { name: buy_link, label: "Paystack link (leave empty to use Order on WhatsApp)", type: string }
+      - { name: featured, label: Show on the home page (up to four), type: boolean }
+  - name: authors
+    label: Authors
+    type: file
+    path: site/content/authors.json
+    format: json
+    list: true
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: slug, label: "Page id (lowercase, dashes, e.g. thina-njongo). Use the same id in the book's author pages field.", type: string }
+      - { name: role, label: "Title or one line (e.g. Author of Wars Within)", type: string }
+      - { name: photo, label: Photo, type: image, options: { media: authors } }
+      - { name: bio, label: Approved biography (leave a blank line between paragraphs), type: text }
+      - { name: quote, label: Quote about the author or their work (optional), type: string }
+      - { name: quote_by, label: Who said it, type: string }
+      - name: features
+        label: Interviews and features
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: source, label: Publication or channel, type: string }
+          - { name: link, label: Link (https://), type: string }
   - name: news
-    label: News and press
+    label: News and insights
     type: file
     path: site/content/news.json
     format: json
     list: true
     fields:
-      - name: date
-        label: Date
-        type: date
-        required: true
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: title, label: Headline, type: string, required: true }
+      - { name: slug, label: "Web address (lowercase, dashes). Don't change it once published.", type: string }
+      - name: category
+        label: Type
+        type: select
         options:
-          format: yyyy-MM-dd
-      - name: title
-        label: Headline
-        type: string
-        required: true
-      - name: summary
-        label: Summary (one or two sentences)
-        type: text
-      - name: link
-        label: Link (a full https:// address, or a page on this site such as /books/)
-        type: string
-      - name: link_label
-        label: Link text (for example "Read on Pondoland Times")
-        type: string
+          values:
+            - { value: announcement, label: Institutional announcement }
+            - { value: book-release, label: Book release }
+            - { value: author, label: Author feature }
+            - { value: festival, label: Festival update }
+            - { value: research, label: Research and language }
+            - { value: partnership, label: Partnership }
+            - { value: event, label: Literary event }
+            - { value: recognition, label: Recognition and achievement }
+            - { value: feature, label: In the media }
+            - { value: programme, label: Programme update }
+      - { name: summary, label: Summary (one or two sentences), type: text }
+      - { name: body, label: Full story (leave a blank line between paragraphs), type: text }
+      - { name: image, label: Picture, type: image, options: { media: gallery } }
+      - { name: image_alt, label: Describe the picture (for people who can't see it), type: string }
+      - { name: link, label: "Link (optional: https:// address or a page on this site)", type: string }
+      - { name: link_label, label: Link text, type: string }
   - name: events
     label: Upcoming events
     type: file
@@ -90,25 +129,11 @@ content:
     format: json
     list: true
     fields:
-      - name: date
-        label: Date
-        type: date
-        required: true
-        options:
-          format: yyyy-MM-dd
-      - name: title
-        label: Event name
-        type: string
-        required: true
-      - name: place
-        label: Town or venue
-        type: string
-      - name: details
-        label: Short description
-        type: text
-      - name: link
-        label: Registration or ticket link (optional, full https:// address)
-        type: string
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: title, label: Event name, type: string, required: true }
+      - { name: place, label: Town or venue, type: string }
+      - { name: details, label: Short description, type: text }
+      - { name: link, label: Registration or ticket link (optional, https://), type: string }
   - name: gallery
     label: Gallery albums
     type: file
@@ -116,21 +141,44 @@ content:
     format: json
     list: true
     fields:
-      - name: title
-        label: Album name (for example Funda Mpondo 2025)
-        type: string
-        required: true
-      - name: date
-        label: Date
-        type: date
+      - { name: title, label: Album name, type: string, required: true }
+      - name: programme
+        label: Programme
+        type: select
         options:
-          format: yyyy-MM-dd
-      - name: place
-        label: Place (optional)
-        type: string
+          values:
+            - { value: atabi, label: ATABI }
+            - { value: funda-mpondo, label: Funda Mpondo }
+            - { value: lit-gala, label: KTP Lit Gala }
+            - { value: publishing, label: Publishing }
+            - { value: schools, label: School programmes }
+            - { value: other, label: Other }
+      - { name: date, label: Date (optional), type: date, options: { format: yyyy-MM-dd } }
+      - { name: place, label: Place (optional), type: string }
       - name: photos
         label: Photos
-        type: image
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: gallery } }
+          - { name: caption, label: "Caption (also read aloud to people who can't see the photo)", type: string }
+  - name: partners
+    label: Partners
+    type: file
+    path: site/content/partners.json
+    format: json
+    list: true
+    fields:
+      - { name: name, label: Organisation, type: string, required: true }
+      - name: group
+        label: Relationship
+        type: select
         options:
-          media: gallery
-          multiple: true
+          values:
+            - { value: strategic, label: Strategic partner }
+            - { value: programme, label: Programme partner }
+            - { value: institutional, label: Institutional collaborator }
+            - { value: sponsor, label: Sponsor or supporter }
+            - { value: media, label: Media or knowledge partner }
+      - { name: work, label: Programme or event you worked on together, type: string }
+      - { name: logo, label: Logo (only with their permission), type: image, options: { media: partners } }

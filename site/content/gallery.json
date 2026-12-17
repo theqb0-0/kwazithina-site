@@ -1,1 +1,114 @@
-[]
+[
+  {
+    "title": "Funda Mpondo",
+    "programme": "funda-mpondo",
+    "date": "",
+    "place": "Lusikisiki",
+    "photos": [
+      {
+        "image": "/assets/gallery/funda-women-banner.jpg",
+        "caption": "Women in Mpondo dress at the Funda Mpondo backdrop"
+      },
+      {
+        "image": "/assets/gallery/funda-panel.jpg",
+        "caption": "A panel discussion on the Funda Mpondo stage"
+      },
+      {
+        "image": "/assets/gallery/funda-performers.jpg",
+        "caption": "Performers at the festival"
+      },
+      {
+        "image": "/assets/gallery/funda-signing.jpg",
+        "caption": "Nomawele Njongo signs Bank Your Story at the KTP and Funda Mpondo backdrop"
+      },
+      {
+        "image": "/assets/gallery/funda-handing-book.jpg",
+        "caption": "Nomawele Njongo hands over a signed copy of Bank Your Story"
+      },
+      {
+        "image": "/assets/gallery/funda-story-board.jpg",
+        "caption": "A guest writes on the \"Where did our story meet?\" board"
+      },
+      {
+        "image": "/assets/gallery/funda-guests.jpg",
+        "caption": "Guests at the International Literary Festival backdrop"
+      }
+    ]
+  },
+  {
+    "title": "School programmes and reading culture",
+    "programme": "schools",
+    "date": "",
+    "place": "",
+    "photos": [
+      {
+        "image": "/assets/gallery/schools-hall.jpg",
+        "caption": "A full hall of learners at a KTP reading event"
+      },
+      {
+        "image": "/assets/gallery/schools-learners.jpg",
+        "caption": "Learners listening during a programme session"
+      },
+      {
+        "image": "/assets/gallery/schools-literacy4life.jpg",
+        "caption": "Nomawele Njongo with learners and their books at #Literacy4Life"
+      },
+      {
+        "image": "/assets/gallery/schools-reader.jpg",
+        "caption": "A young reader with her book"
+      }
+    ]
+  },
+  {
+    "title": "KTP Lit Gala",
+    "programme": "lit-gala",
+    "date": "",
+    "place": "",
+    "photos": [
+      {
+        "image": "/assets/gallery/gala-speech.jpg",
+        "caption": "A speech at the KTP Lit Gala dinner"
+      }
+    ]
+  },
+  {
+    "title": "Publishing, book fairs and launches",
+    "programme": "publishing",
+    "date": "",
+    "place": "",
+    "photos": [
+      {
+        "image": "/assets/gallery/publishing-stand.jpg",
+        "caption": "The KTP stand at a book fair"
+      },
+      {
+        "image": "/assets/gallery/publishing-stand-2.jpg",
+        "caption": "Nomawele Njongo at the KTP book fair stand"
+      },
+      {
+        "image": "/assets/gallery/publishing-bank-your-story.jpg",
+        "caption": "Bank Your Story on display"
+      },
+      {
+        "image": "/assets/gallery/publishing-signing-hands.jpg",
+        "caption": "Signing a book for a reader"
+      },
+      {
+        "image": "/assets/gallery/publishing-signing.jpg",
+        "caption": "Nomawele Njongo signs a book for a reader"
+      },
+      {
+        "image": "/assets/gallery/publishing-stall.jpg",
+        "caption": "A KTP book stall"
+      },
+      {
+        "image": "/assets/gallery/publishing-radio.jpg",
+        "caption": "Nomawele Njongo in a radio interview"
+      },
+      {
+        "image": "/assets/gallery/publishing-hike.jpg",
+        "caption": "A reader takes Bank Your Story on a hike"
+      }
+    ]
+  }
+]

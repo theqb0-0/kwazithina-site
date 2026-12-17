@@ -23,9 +23,6 @@
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
     return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
   }
-  function getJSON(url) {
-    return fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-  }
   function icon(name) {
     var P = {
       'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
@@ -58,7 +55,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-rv]'), function (el) { el.classList.add('in'); });
   }
 
-  /* Menus: the phone menu and the Initiatives drop-down close after a choice, a tap elsewhere, or Escape */
+  /* Menus: the phone menu and the Literary Development drop-down close after a choice, a tap elsewhere, or Escape */
   var menus = document.querySelectorAll('details.mob, details.dd');
   Array.prototype.forEach.call(menus, function (m) {
     m.addEventListener('click', function (e) { if (e.target.closest('a')) m.removeAttribute('open'); });
@@ -119,166 +116,64 @@
     show(0);
   });
 
-  /* Books: read from content/books.json */
-  var COLORS = ['#E4040C', '#1436CD', '#17171A', '#D99A26'];
-  function money(n) { return 'R' + Number(n).toLocaleString('en-ZA'); }
-  function coverHTML(b, i) {
-    var img = safeUrl(b.cover);
-    return '<div class="cover' + '" style="--c:' + COLORS[i % COLORS.length] + (img ? ';--img:url(\'' + esc(img) + '\')' : '') + '"' +
-      (img ? ' data-img="' + esc(img) + '"' : '') + '>' +
-      (b.sale_price ? '<span class="tag">On sale</span>' : '') +
-      '<div class="cover-fake"><b>' + esc(b.title) + '</b><span>' + esc(b.author || 'KwaziThina Publishers') + '</span></div></div>';
-  }
-  function priceHTML(b) {
-    if (!b.price) return '';
-    return b.sale_price ? money(b.sale_price) + '<s>' + money(b.price) + '</s>' : money(b.price);
-  }
-  function buyHref(b) {
-    var link = safeUrl(b.buy_link);
-    if (link) return { href: link, label: 'Buy now', ext: true };
-    var msg = 'Hello KwaziThina, I would like to order "' + b.title + '".';
-    return { href: 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), label: 'Order on WhatsApp', ext: true };
-  }
-  function probe(scope) {
-    Array.prototype.forEach.call(scope.querySelectorAll('[data-img]'), function (el) {
-      var im = new Image(); im.onload = function () { el.classList.add('has-img'); }; im.src = el.getAttribute('data-img');
-    });
-  }
-  var shelf = document.querySelector('[data-books]');
-  if (shelf && window.fetch) {
-    getJSON('/content/books.json').then(function (books) {
-      if (!Array.isArray(books)) return;
-      books = books.filter(function (b) { return b && b.title; });
-      var mode = shelf.getAttribute('data-books');
-      var list = mode === 'featured' ? books.filter(function (b) { return b.featured; }).slice(0, 4) : books;
-      if (mode === 'featured' && !list.length) list = books.slice(0, 4);
-      function draw(items) {
-        shelf.innerHTML = items.map(function (b) {
-          var i = books.indexOf(b);
-          var buy = buyHref(b);
-          return '<article class="book"><button type="button" class="book-open" data-i="' + i + '" aria-label="About ' + esc(b.title) + '">' + coverHTML(b, i) + '</button>' +
-            '<h3>' + esc(b.title) + '</h3>' +
-            (b.author ? '<p class="by">' + esc(b.author) + '</p>' : '') +
-            (b.price ? '<p class="cost">' + priceHTML(b) + '</p>' : '') +
-            '<a class="btn btn-blue btn-sm" href="' + esc(buy.href) + '" target="_blank" rel="noopener">' + esc(buy.label) + '</a></article>';
-        }).join('');
-        probe(shelf);
-        var count = document.querySelector('.shelf-count');
-        if (count) count.textContent = items.length === 1 ? '1 book' : items.length + ' books';
-      }
-      draw(list);
-      var chips = document.querySelectorAll('.shelf-tools .chip');
-      Array.prototype.forEach.call(chips, function (c) {
-        c.addEventListener('click', function () {
-          Array.prototype.forEach.call(chips, function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
-          var want = c.getAttribute('data-filter');
-          draw(want === 'all' ? list : list.filter(function (b) { return (b.category || '') === want || (want === 'ebook' && /ebook/i.test(b.format || '')); }));
-        });
+  /* Filters on the books and news pages. Every item is already on the page, so without JavaScript all of them show. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-filter-for]'), function (bar) {
+    var list = document.getElementById(bar.getAttribute('data-filter-for'));
+    if (!list) return;
+    bar.hidden = false;
+    var chips = bar.querySelectorAll('.chip');
+    var items = list.querySelectorAll('[data-tags]');
+    var count = bar.querySelector('.shelf-count');
+    var noun = list.id === 'shelf' ? ['book', 'books'] : ['story', 'stories'];
+    function run(want) {
+      var n = 0;
+      Array.prototype.forEach.call(items, function (it) {
+        var tags = (' ' + it.getAttribute('data-tags') + ' ');
+        var on = want === 'all' || tags.indexOf(' ' + want + ' ') > -1;
+        it.classList.toggle('is-off', !on);
+        if (on) n++;
       });
-      shelf.addEventListener('click', function (e) {
-        var btn = e.target.closest('.book-open');
-        if (!btn || typeof HTMLDialogElement !== 'function') return;
-        var b = books[+btn.getAttribute('data-i')];
-        var buy = buyHref(b);
-        var d = document.createElement('dialog');
-        d.className = 'box';
-        d.setAttribute('aria-labelledby', 'bk-t');
-        d.innerHTML = '<button type="button" class="box-close" aria-label="Close">' + icon('x') + '</button>' +
-          '<div class="box-in"><div>' + coverHTML(b, books.indexOf(b)) + '</div><div>' +
-          '<h2 id="bk-t">' + esc(b.title) + '</h2>' +
-          (b.author ? '<p class="by">' + esc(b.author) + '</p>' : '') +
-          (b.description ? '<p>' + esc(b.description) + '</p>' : '') +
-          (b.price ? '<p class="cost">' + priceHTML(b) + '</p>' : '') +
-          '<div class="btns"><a class="btn btn-red" href="' + esc(buy.href) + '" target="_blank" rel="noopener">' + esc(buy.label) + icon('arrow-right') + '</a></div>' +
-          '<p class="fine">' + (b.format ? esc(b.format) + '. ' : '') + 'Delivery anywhere in South Africa. Questions? <a href="/contact/">Contact us</a>.</p>' +
-          '</div></div>';
-        document.body.appendChild(d);
-        probe(d);
-        var close = function () { d.close(); };
-        d.querySelector('.box-close').addEventListener('click', close);
-        d.addEventListener('click', function (ev) { if (ev.target === d) close(); });
-        d.addEventListener('close', function () { d.remove(); btn.focus(); });
-        d.showModal();
+      if (count) count.textContent = n + ' ' + (n === 1 ? noun[0] : noun[1]);
+    }
+    Array.prototype.forEach.call(chips, function (c) {
+      c.addEventListener('click', function () {
+        Array.prototype.forEach.call(chips, function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+        run(c.getAttribute('data-filter'));
       });
     });
-  }
+    run('all');
+  });
 
-  /* News: read from content/news.json */
-  var newsBox = document.querySelector('[data-news]');
-  if (newsBox && window.fetch) {
-    getJSON('/content/news.json').then(function (items) {
-      if (!Array.isArray(items)) return;
-      items = items.filter(function (n) { return n && n.title; }).sort(function (a, b) { return (parseDate(b.date) || 0) - (parseDate(a.date) || 0); });
-      var limit = +newsBox.getAttribute('data-news') || items.length;
-      var fmt = new Intl.DateTimeFormat('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
-      newsBox.innerHTML = items.slice(0, limit).map(function (n) {
-        var d = parseDate(n.date);
-        var link = safeUrl(n.link);
-        return '<article class="news-item">' + (d ? '<time datetime="' + esc(n.date) + '">' + fmt.format(d) + '</time>' : '') +
-          '<h3>' + esc(n.title) + '</h3>' + (n.summary ? '<p>' + esc(n.summary) + '</p>' : '') +
-          (link ? '<a class="link-arrow" href="' + esc(link) + '"' + (/^https:/.test(link) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(n.link_label || 'Read the article') + icon('arrow-right') + '</a>' : '') +
-          '</article>';
-      }).join('');
-    });
-  }
+  /* Events: hide any date that has passed since the page was built */
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  Array.prototype.forEach.call(document.querySelectorAll('.event[data-date]'), function (ev) {
+    var d = parseDate(ev.getAttribute('data-date'));
+    if (d && d < today) ev.hidden = true;
+  });
 
-  /* Events: upcoming dates from content/events.json */
-  var evBox = document.querySelector('[data-events]');
-  if (evBox && window.fetch) {
-    getJSON('/content/events.json').then(function (items) {
-      if (!Array.isArray(items)) return;
-      var today = new Date(); today.setHours(0, 0, 0, 0);
-      items = items.filter(function (e) { var d = parseDate(e && e.date); return e && e.title && d && d >= today; })
-        .sort(function (a, b) { return parseDate(a.date) - parseDate(b.date); });
-      if (!items.length) return;
-      var fmt = new Intl.DateTimeFormat('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
-      evBox.innerHTML = items.map(function (e) {
-        var link = safeUrl(e.link);
-        return '<article class="news-item"><time datetime="' + esc(e.date) + '">' + fmt.format(parseDate(e.date)) + (e.place ? ' · ' + esc(e.place) : '') + '</time>' +
-          '<h3>' + esc(e.title) + '</h3>' + (e.details ? '<p>' + esc(e.details) + '</p>' : '') +
-          (link ? '<a class="link-arrow" href="' + esc(link) + '" target="_blank" rel="noopener">Find out more' + icon('arrow-right') + '</a>' : '') + '</article>';
-      }).join('');
-    });
-  }
-
-  /* Gallery: albums from content/gallery.json, photos open in a viewer */
-  var gal = document.querySelector('[data-gallery]');
-  if (gal && window.fetch) {
-    getJSON('/content/gallery.json').then(function (albums) {
-      if (!Array.isArray(albums)) return;
-      albums = albums.filter(function (a) { return a && a.title && Array.isArray(a.photos) && a.photos.length; });
-      if (!albums.length) return;
-      var all = [];
-      var fmt = new Intl.DateTimeFormat('en-ZA', { month: 'long', year: 'numeric' });
-      gal.innerHTML = albums.map(function (a) {
-        var d = parseDate(a.date);
-        var meta = [d ? fmt.format(d) : '', a.place || ''].filter(Boolean).join(' · ');
-        return '<section class="album"><h2>' + esc(a.title) + '</h2>' + (meta ? '<p class="meta">' + esc(meta) + '</p>' : '<p class="meta"></p>') +
-          '<div class="grid-photos">' + a.photos.map(function (p) {
-            var src = safeUrl(p); if (!src) return '';
-            all.push({ src: src, alt: a.title });
-            return '<button type="button" data-n="' + (all.length - 1) + '" aria-label="Open photo from ' + esc(a.title) + '"><img src="' + esc(src) + '" alt="" loading="lazy"></button>';
-          }).join('') + '</div></section>';
-      }).join('');
-      gal.addEventListener('click', function (e) {
-        var b = e.target.closest('button[data-n]');
-        if (!b || typeof HTMLDialogElement !== 'function') return;
-        var n = +b.getAttribute('data-n');
+  /* Gallery: photos open large in a viewer. Without JavaScript the link opens the photo itself. */
+  var lbLinks = document.querySelectorAll('a[data-lb]');
+  if (lbLinks.length && typeof HTMLDialogElement === 'function') {
+    var all = Array.prototype.map.call(lbLinks, function (a) { return { src: a.getAttribute('href'), cap: a.getAttribute('data-cap') || '' }; });
+    Array.prototype.forEach.call(lbLinks, function (a, start) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var n = start;
         var d = document.createElement('dialog');
         d.className = 'viewer';
         d.setAttribute('aria-label', 'Photo viewer');
-        d.innerHTML = '<div class="viewer-in"><img alt=""></div>' +
+        d.innerHTML = '<div class="viewer-in"><figure><img alt=""><figcaption></figcaption></figure></div>' +
           '<button type="button" class="v-close" aria-label="Close">' + icon('x') + '</button>' +
           '<button type="button" class="v-prev" aria-label="Previous photo">' + icon('chev-left') + '</button>' +
           '<button type="button" class="v-next" aria-label="Next photo">' + icon('chev-right') + '</button>';
-        var img = d.querySelector('img');
-        function go(k) { n = (k + all.length) % all.length; img.src = all[n].src; img.alt = 'Photo from ' + all[n].alt; }
+        var img = d.querySelector('img'), cap = d.querySelector('figcaption');
+        function go(k) { n = (k + all.length) % all.length; img.src = all[n].src; img.alt = all[n].cap; cap.textContent = all[n].cap; }
         d.querySelector('.v-close').addEventListener('click', function () { d.close(); });
         d.querySelector('.v-prev').addEventListener('click', function () { go(n - 1); });
         d.querySelector('.v-next').addEventListener('click', function () { go(n + 1); });
-        d.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowLeft') go(n - 1); if (ev.key === 'ArrowRight') go(n + 1); });
-        d.addEventListener('click', function (ev) { if (ev.target === d || ev.target.classList.contains('viewer-in')) d.close(); });
-        d.addEventListener('close', function () { d.remove(); b.focus(); });
+        d.addEventListener('keydown', function (k) { if (k.key === 'ArrowLeft') go(n - 1); if (k.key === 'ArrowRight') go(n + 1); });
+        d.addEventListener('click', function (k) { if (k.target === d || k.target.classList.contains('viewer-in')) d.close(); });
+        d.addEventListener('close', function () { d.remove(); a.focus(); });
         document.body.appendChild(d);
         go(n);
         d.showModal();
@@ -286,9 +181,17 @@
     });
   }
 
-  /* Contact form: arriving with ?topic=... picks that topic */
-  var form = document.querySelector('form.contact-form');
-  if (form) {
+  /* News pages: copy the link */
+  var copyBtn = document.querySelector('.copy-link');
+  if (copyBtn && navigator.clipboard) {
+    copyBtn.hidden = false;
+    copyBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(copyBtn.getAttribute('data-url')).then(function () { copyBtn.textContent = 'Link copied'; });
+    });
+  }
+
+  /* Forms: arriving with ?topic=... picks that topic; messages send in the background with a clear reply on screen */
+  Array.prototype.forEach.call(document.querySelectorAll('form.contact-form'), function (form) {
     var topic = form.querySelector('select[name="topic"]');
     if (topic && window.URLSearchParams) {
       var want = new URLSearchParams(location.search).get('topic');
@@ -297,19 +200,22 @@
     var status = form.querySelector('.form-status');
     var btn = form.querySelector('button[type="submit"]');
     var say = function (m) { if (status) status.textContent = m; };
+    var fail = 'Sorry, the message did not send. Please email ' + EMAIL + ' or WhatsApp +27 61 446 1891.';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
       var data = new FormData(form);
       if (data.get('botcheck')) return;
-      var label = topic ? topic.options[topic.selectedIndex].text : 'General';
-      var subject = 'Website message: ' + label;
+      var label = topic ? topic.options[topic.selectedIndex].text : String(data.get('topic') || 'General enquiries');
+      var subject = 'Website enquiry: ' + label;
       data.set('subject', subject);
+      data.set('topic', label);
+      data.delete('redirect');
       var key = String(data.get('access_key') || '');
       if (!key || key.indexOf('WEB3FORMS') === 0) {
-        var body = 'Name: ' + data.get('name') + '\nEmail: ' + data.get('email') + '\nPhone: ' + (data.get('phone') || '') +
-          '\nTopic: ' + label + '\n\n' + data.get('message');
-        location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        var lines = [];
+        data.forEach(function (v, k) { if (['access_key', 'from_name', 'botcheck', 'subject'].indexOf(k) < 0 && v) lines.push(k.replace(/_/g, ' ') + ': ' + v); });
+        location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
         return;
       }
       btn.disabled = true;
@@ -317,13 +223,13 @@
       fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (res) {
-          if (res && res.success) { form.reset(); say('Thank you. Your message is on its way. We will reply within two working days.'); }
-          else say('Sorry, the message did not send. Please email ' + EMAIL + ' or WhatsApp +27 61 446 1891.');
+          if (res && res.success) { form.reset(); say('Thank you. Your message about "' + label + '" has been sent. We reply within two working days.'); }
+          else say(fail);
         })
-        .catch(function () { say('Sorry, the message did not send. Please email ' + EMAIL + ' or WhatsApp +27 61 446 1891.'); })
+        .catch(function () { say(fail); })
         .then(function () { btn.disabled = false; });
     });
-  }
+  });
 
   var y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
