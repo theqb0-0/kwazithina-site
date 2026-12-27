@@ -376,5 +376,23 @@
     "cover": "/assets/covers/corridors-of-freedom.jpg",
     "buy_link": "",
     "featured": false
+  },
+  {
+    "title": "Mogau",
+    "slug": "mogau",
+    "author": "Mogau Letswalo",
+    "author_pages": "",
+    "category": "memoir",
+    "format": "print",
+    "edition": "",
+    "language": "",
+    "isbn": "",
+    "status": "enquire",
+    "price": null,
+    "sale_price": null,
+    "description": "A Girl Born for a Special Purpose, by Mogau Letswalo.",
+    "cover": "/assets/covers/mogau-a-girl-born-for-a-special-purpose.jpg",
+    "buy_link": "",
+    "featured": false
   }
 ]
