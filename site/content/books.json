@@ -394,5 +394,23 @@
     "cover": "/assets/covers/mogau-a-girl-born-for-a-special-purpose.jpg",
     "buy_link": "",
     "featured": false
+  },
+  {
+    "title": "Masiqhube Kusakhanya",
+    "slug": "masiqhube-kusakhanya",
+    "author": "Nomonde Makheswa Makaula",
+    "author_pages": "",
+    "category": "fiction",
+    "format": "print",
+    "edition": "",
+    "language": "isiXhosa",
+    "isbn": "",
+    "status": "enquire",
+    "price": null,
+    "sale_price": null,
+    "description": "A collection of short stories, poems and a stage play in isiXhosa, by Nomonde Makheswa Makaula.",
+    "cover": "/assets/covers/masiqhube-kusakhanya.jpg",
+    "buy_link": "",
+    "featured": false
   }
 ]
