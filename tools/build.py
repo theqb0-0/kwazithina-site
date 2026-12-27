@@ -446,7 +446,7 @@ def home():
 <div class="mosaic" aria-label="Photos from KwaziThina Publishers programmes">
 <div class="tile tile-k duo duo-red" data-rv style="--img:url('/assets/photos/home-1.jpg')"><span class="letter" aria-hidden="true">K</span></div>
 <div class="tile tile-t duo duo-blue" data-rv style="--img:url('/assets/photos/home-2.jpg')"><span class="letter" aria-hidden="true">T</span></div>
-<div class="tile tile-p" data-rv>{ph("home-3", "A KTP author in the tea fields of Mpondoland", "", ";position:absolute;inset:0;border-radius:0")}<span class="letter" aria-hidden="true">P</span></div>
+<div class="tile tile-p duo duo-yellow" data-rv style="--img:url('/assets/photos/home-3.jpg')"><span class="letter" aria-hidden="true">P</span></div>
 <div class="inst-card"><b>Est. 2019</b><span>Luqoqweni, Lusikisiki, Mpondoland</span><span class="slogan">{SLOGAN}</span></div>
 </div>
 </div>
