@@ -198,7 +198,7 @@ def footer():
 <div class="wrap">
 <div class="foot-grid">
 <div>
-<div class="foot-brand"><img src="/assets/img/ktp-mark.png" alt="" width="58" height="42"><b>KwaziThina<br>Publishers</b></div>
+<div class="foot-brand"><img class="logo-lockup" src="/assets/img/ktp-logo.png" alt="KwaziThina Publishers, Let Africa Tell Her Stories (registered trademark)" width="200" height="139"></div>
 <p class="foot-desc">{DESCRIPTOR}</p>
 <p>{POSITIONING}</p>
 <p class="foot-slogan">{SLOGAN}</p>
@@ -403,7 +403,7 @@ def events_block():
     return f'<div class="events">{items}</div>'
 
 PGROUPS = [("strategic", "Strategic partners"), ("programme", "Programme partners"), ("institutional", "Institutional collaborators"),
-           ("sponsor", "Sponsors and supporters"), ("media", "Media and knowledge partners")]
+           ("exhibitor", "Exhibitors and supporters"), ("media", "Media and knowledge partners")]
 
 def partners_block():
     groups = []
@@ -676,7 +676,7 @@ def publishing():
     faq_html = "".join(f'<details><summary>{e(q)}{ic("plus")}</summary><div><p>{e(a)}</p></div></details>' for q, a in faqs)
     stages = ["A complete first draft", "A draft that needs work", "An edited manuscript", "Print-ready files", "Just an idea for now"]
     genres = ["Memoir or biography", "Fiction", "Non-fiction", "Poetry", "Children's book", "Academic or research", "Other"]
-    body = f'''{page_hero("Publishing", "Your story, a real book, in 90 days.", "Independent publishing is one of KTP's four areas of work. We take African writers from manuscript to launch: editing, design, production, author support and marketing.", "publish-hero", "wash-red", [("/", "Home"), ("/publishing/", "Publishing")], f'<div class="btns mt-m"><a class="btn btn-white" href="#enquire">Send a publishing enquiry {ic("arrow")}</a><a class="btn btn-ghost" href="#how">How it works</a></div>', '<p class="hero-fine">The 90-day timeline depends on your manuscript and agreed terms. <a href="#terms">See how it works</a>.</p>')}
+    body = f'''{page_hero("Publishing", "Your story, a real book, within 90 days.", "Independent publishing is one of KTP's four areas of work. We take African writers from manuscript to launch: editing, design, production, author support and marketing.", "publish-hero", "wash-red", [("/", "Home"), ("/publishing/", "Publishing")], f'<div class="btns mt-m"><a class="btn btn-white" href="#enquire">Send a publishing enquiry {ic("arrow")}</a><a class="btn btn-ghost" href="#how">How it works</a></div>', '<p class="hero-fine">The 90-day timeline depends on your manuscript and agreed terms. <a href="#terms">See how it works</a>.</p>')}
 {on_page([("how", "How it works"), ("services", "Services"), ("terms", "Costs and timing"), ("promise", "What we promise"), ("questions", "Questions"), ("enquire", "Enquire")])}
 
 <section class="sec sec-red" id="how"><div class="wrap">
@@ -1022,7 +1022,7 @@ def funda():
 <div class="btns mt-m"><a class="btn btn-ink" href="/contact/?topic=research">Language and heritage collaboration {ic("arrow")}</a></div>
 </div>
 </div></section>
-{cta_band("sec-ink", "Be part of Funda Mpondo", "Attend, present research, exhibit, sponsor or bring your school.", [("Get in touch", "/contact/?topic=funda-mpondo", "btn-red"), ("Partnerships", "/contact/?topic=partnerships", "btn-ghost")])}'''
+{cta_band("sec-ink", "Be part of Funda Mpondo", "Attend, present research, exhibit, partner with us or bring your school.", [("Get in touch", "/contact/?topic=funda-mpondo", "btn-red"), ("Partnerships", "/contact/?topic=partnerships", "btn-ghost")])}'''
     return page(LD + "funda-mpondo/", "Funda Mpondo", "Funda Mpondo: Where African Stories, Knowledge and Languages Meet the World. A year-round literary, educational, research, language and cultural platform founded by KwaziThina Publishers.", body)
 
 def gala():
@@ -1040,7 +1040,7 @@ def gala():
 <div class="card" data-rv><p class="kicker blue">2024</p><h3 class="mt-s">Second KTP Lit Gala</h3><p class="muted">Held in partnership with Brand South Africa during the Funda Mpondo International Literary Festival at the Lusikisiki Health Resource Centre.</p></div>
 </div>
 </div></section>
-{cta_band("sec-red", "Sponsor or attend the next gala", "Tell us how you'd like to be part of it.", [("Get in touch", "/contact/?topic=lit-gala", "btn-white")])}'''
+{cta_band("sec-red", "Partner with us or attend the next gala", "Tell us how you'd like to be part of it.", [("Get in touch", "/contact/?topic=lit-gala", "btn-white")])}'''
     return page(LD + "lit-gala/", "KTP Lit Gala", "The KTP Lit Gala is KwaziThina Publishers' literary recognition and celebration platform. Inaugural gala 2023, Radisson Blu, Sandton; second gala 2024, Lusikisiki.", body)
 
 # ---------------------------------------------------------------- news, gallery
@@ -1114,7 +1114,7 @@ def gallery_page():
 TOPICS = [("publishing", "Publishing services"), ("books", "Book purchases and bulk orders"), ("submissions", "Author submissions"),
           ("schools", "School and literary development programmes"), ("funda-mpondo", "Funda Mpondo"),
           ("research", "Research, language and heritage collaboration"), ("lit-gala", "KTP Lit Gala"),
-          ("partnerships", "Partnerships and sponsorship"), ("media", "Media enquiries"), ("general", "General enquiries")]
+          ("partnerships", "Partnerships"), ("media", "Media enquiries"), ("general", "General enquiries")]
 
 def contact():
     opts = '<option value="" disabled selected>Choose a reason</option>' + "".join(f'<option value="{k}">{e(t)}</option>' for k, t in TOPICS)

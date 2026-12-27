@@ -49,20 +49,110 @@
   },
   {
     "name": "Magwa Tea SA",
-    "group": "sponsor",
+    "group": "exhibitor",
     "work": "KTP Lit Gala",
     "logo": ""
   },
   {
     "name": "Nase Construction",
-    "group": "sponsor",
+    "group": "exhibitor",
     "work": "KTP Lit Gala",
     "logo": ""
   },
   {
     "name": "Gandundu Lodge",
-    "group": "sponsor",
+    "group": "exhibitor",
     "work": "KTP Lit Gala",
+    "logo": ""
+  },
+  {
+    "name": "Isimpondo Language Board",
+    "group": "institutional",
+    "work": "Independent language body, working with Funda Mpondo",
+    "logo": ""
+  },
+  {
+    "name": "O.R. Tambo District Municipality",
+    "group": "institutional",
+    "work": "",
+    "logo": ""
+  },
+  {
+    "name": "Ingquza Hill Local Municipality",
+    "group": "institutional",
+    "work": "",
+    "logo": ""
+  },
+  {
+    "name": "Port St Johns Municipality",
+    "group": "institutional",
+    "work": "",
+    "logo": ""
+  },
+  {
+    "name": "Standard Bank",
+    "group": "programme",
+    "work": "",
+    "logo": ""
+  },
+  {
+    "name": "Superspar Seven Oaks",
+    "group": "programme",
+    "work": "",
+    "logo": ""
+  },
+  {
+    "name": "Boxer Superstores",
+    "group": "programme",
+    "work": "",
+    "logo": ""
+  },
+  {
+    "name": "Topus",
+    "group": "exhibitor",
+    "work": "Exhibitor",
+    "logo": ""
+  },
+  {
+    "name": "Charmza Literary Club",
+    "group": "exhibitor",
+    "work": "Exhibitor",
+    "logo": ""
+  },
+  {
+    "name": "Eastern Cape Voice",
+    "group": "media",
+    "work": "Media partner",
+    "logo": ""
+  },
+  {
+    "name": "Coastal Herald",
+    "group": "media",
+    "work": "Media partner",
+    "logo": ""
+  },
+  {
+    "name": "Izwi le Afrika",
+    "group": "media",
+    "work": "Media partner",
+    "logo": ""
+  },
+  {
+    "name": "Lusikisiki Jindaba",
+    "group": "media",
+    "work": "Media partner",
+    "logo": ""
+  },
+  {
+    "name": "Lamakhosi Eye Opener",
+    "group": "media",
+    "work": "Media partner",
+    "logo": ""
+  },
+  {
+    "name": "SYR South Radio",
+    "group": "media",
+    "work": "Media partner",
     "logo": ""
   }
 ]

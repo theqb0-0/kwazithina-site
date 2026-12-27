@@ -66,6 +66,10 @@
     "place": "",
     "photos": [
       {
+        "image": "/assets/gallery/lit-gala-nomawele-gcina.jpg",
+        "caption": "Nomawele Njongo with Gcina Mhlophe at the KTP Lit Gala"
+      },
+      {
         "image": "/assets/gallery/gala-speech.jpg",
         "caption": "A speech at the KTP Lit Gala dinner"
       }
@@ -108,6 +112,22 @@
       {
         "image": "/assets/gallery/publishing-hike.jpg",
         "caption": "A reader takes Bank Your Story on a hike"
+      }
+    ]
+  },
+  {
+    "title": "Media and recognition",
+    "programme": "media-recognition",
+    "date": "",
+    "place": "",
+    "photos": [
+      {
+        "image": "/assets/gallery/radio-inkonjane.jpg",
+        "caption": "On air at Inkonjane Community Radio"
+      },
+      {
+        "image": "/assets/photos/dsac-certificate.jpg",
+        "caption": "KwaziThina Publishers and Fortune Andile Mgwenya with their Certificates of Acknowledgement from the DSAC Publishing Hub"
       }
     ]
   }

@@ -26,7 +26,6 @@ Search the built pages for `class="todo"` to find the yellow marks.
 - The official name of "Ben Mali" (Literary Development, schools list).
 - Funda Mpondo's 2024 theme.
 - Approved biographies and photos for every author except Nomawele.
-- The DSAC certificate photo (`site/assets/photos/dsac-certificate.jpg`).
 - Partner groups, and permission for each logo.
 - Publishing terms wording (what's included, what costs extra, the 90-day conditions).
 - Whether "White Only" and "Whites Only" are two books, and who wrote "The Beginning Of An End".

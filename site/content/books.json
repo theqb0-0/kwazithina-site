@@ -340,5 +340,41 @@
     "cover": "/assets/covers/imivila-yemphilo.jpg",
     "buy_link": "",
     "featured": false
+  },
+  {
+    "title": "Unspoken Shame",
+    "slug": "unspoken-shame",
+    "author": "Unako Mbulawa",
+    "author_pages": "",
+    "category": "poetry",
+    "format": "print",
+    "edition": "",
+    "language": "",
+    "isbn": "",
+    "status": "enquire",
+    "price": null,
+    "sale_price": null,
+    "description": "A poetry collection by Unako Mbulawa.",
+    "cover": "/assets/covers/unspoken-shame.jpg",
+    "buy_link": "",
+    "featured": false
+  },
+  {
+    "title": "Corridors of Freedom",
+    "slug": "corridors-of-freedom",
+    "author": "Young South African writers, edited by Nomawele Njongo",
+    "author_pages": "",
+    "category": "nonfiction",
+    "format": "print",
+    "edition": "",
+    "language": "",
+    "isbn": "",
+    "status": "enquire",
+    "price": null,
+    "sale_price": null,
+    "description": "Essays by young South Africans on 30 years of democracy, published in collaboration with the National Youth Development Agency (NYDA). Foreword by Karabo Mohale, Executive Deputy Chair of the NYDA Board.",
+    "cover": "/assets/covers/corridors-of-freedom.jpg",
+    "buy_link": "",
+    "featured": false
   }
 ]
