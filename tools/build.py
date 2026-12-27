@@ -257,8 +257,8 @@ def page(path, title, desc, body, image="/og-image.jpg", ld=None, kind="website"
 <link rel="icon" href="/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={VERSION}">
 {ld_html}</head>
 <body>
@@ -476,7 +476,7 @@ def home():
 <div class="acards">{"".join(author_card(a) for a in shown_authors)}</div>
 </div></section>
 
-<section class="sec sec-yellow" id="programmes"><div class="wrap">
+<section class="sec sec-soft" id="programmes"><div class="wrap">
 {sec_head("Literary development and programmes", "Growing readers. Developing writers. Creating authors.", "", f'<a class="btn btn-ink" href="{LD}">Literary Development {ic("arrow")}</a>')}
 {programme_cards()}
 <p class="sec-note">Since 2022 we have promoted reading and writing in schools, from Lusikisiki to Umlazi and Soweto. <a href="{LD}#schools">See where we work {ic("arrow")}</a></p>
@@ -679,7 +679,7 @@ def publishing():
     body = f'''{page_hero("Publishing", "Your story, a real book, within 90 days.", "Independent publishing is one of KTP's four areas of work. We take African writers from manuscript to launch: editing, design, production, author support and marketing.", "publish-hero", "wash-red", [("/", "Home"), ("/publishing/", "Publishing")], f'<div class="btns mt-m"><a class="btn btn-white" href="#enquire">Send a publishing enquiry {ic("arrow")}</a><a class="btn btn-ghost" href="#how">How it works</a></div>', '<p class="hero-fine">The 90-day timeline depends on your manuscript and agreed terms. <a href="#terms">See how it works</a>.</p>')}
 {on_page([("how", "How it works"), ("services", "Services"), ("terms", "Costs and timing"), ("promise", "What we promise"), ("questions", "Questions"), ("enquire", "Enquire")])}
 
-<section class="sec sec-red" id="how"><div class="wrap">
+<section class="sec sec-soft" id="how"><div class="wrap">
 {sec_head("The publishing journey", "Four steps, from manuscript to launch", "Tap each step to see what we do and what we need from you.")}
 {journey()}
 </div></section>
@@ -871,7 +871,7 @@ def schools_section():
 
 def literary_development():
     body = f'''{page_hero("Literary Development", "Growing readers and writers, from classrooms to continents.", "Literary development is one of KTP's four areas of work. Our programmes connect young writers, schools, researchers and audiences, and feed the books we publish.", "initiatives-hero", "", [("/", "Home"), (LD, "Literary Development")])}
-<section class="sec sec-yellow"><div class="wrap">
+<section class="sec sec-soft"><div class="wrap">
 {sec_head("Our programmes", "Three KTP programmes, one mission")}
 {programme_cards()}
 </div></section>
@@ -904,7 +904,7 @@ def atabi():
 </ul></div>
 <div>{ph("atabi", "Nomawele Njongo with young writers and their books", "", ";aspect-ratio:4/5")}</div>
 </div></section>
-<section class="sec sec-blue"><div class="wrap">
+<section class="sec sec-soft"><div class="wrap">
 {sec_head("Participation", "ATABI 2024 in numbers")}
 <div class="stats on-dark">
 <div class="stat"><b>164</b><span>Stories entered</span></div>
@@ -965,7 +965,7 @@ def funda():
 <div class="comps">{comp_html}</div>
 </div></section>
 
-<section class="sec sec-red" id="festival"><div class="wrap split" style="align-items:start">
+<section class="sec sec-soft" id="festival"><div class="wrap split" style="align-items:start">
 <div><p class="kicker">The flagship gathering</p><h2 class="mt-s">Funda Mpondo International Literary Festival</h2>
 <p class="lead mt-s">Held every year in Lusikisiki, the festival brings local and international writers, poets, academics and readers together, and brings visitors and business to the town.</p>
 <div class="btns mt-m"><a class="btn btn-white" href="/contact/?topic=funda-mpondo">Attend, exhibit or partner {ic("arrow")}</a></div></div>
@@ -983,7 +983,7 @@ def funda():
 <div class="btns mt-m"><a class="btn btn-blue" href="/contact/?topic=research">Present or collaborate {ic("arrow")}</a></div></div>
 </div></section>
 
-<section class="sec sec-yellow" id="esigela"><div class="wrap split flip">
+<section class="sec sec-soft" id="esigela"><div class="wrap split flip">
 <div>{ph("esigela", "Learners listening during a programme session", "", ";aspect-ratio:4/3")}</div>
 <div><p class="kicker">Part of Funda Mpondo</p><h2 class="mt-s">Esigela SA Learners' Literary Development Programme</h2>
 <p class="lead mt-s" style="color:#3A2A08">Esigela SA helps learners read more, write their own stories and see their names on a real book.</p>
