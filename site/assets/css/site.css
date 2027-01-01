@@ -727,3 +727,5 @@ dialog.viewer::backdrop{background:rgba(10,10,12,.92)}
 .values li,.values li:nth-child(n),.values li:nth-child(3n),.values li:nth-child(3n+2){background:none;border:0;border-radius:0;box-shadow:none;padding:0;font:400 20px/1.5 var(--body);color:#6B655B}
 @media (max-width:900px){.values ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.values ul{grid-template-columns:1fr}}
+.values{text-align:center}
+.values ul{justify-items:center;max-width:860px;margin-inline:auto}
