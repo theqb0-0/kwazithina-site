@@ -765,3 +765,35 @@ dialog.viewer::backdrop{background:rgba(10,10,12,.92)}
     flex:0 0 84%;scroll-snap-align:start;margin:0}
   #books .books.row > *{flex:0 0 68%;scroll-snap-align:start;margin:0}
 }
+
+/* K panel: off-white duotone with a red K */
+.tile-k.duo-red{background-color:#F7EFE2}
+.tile-k.duo::before{opacity:.8}
+.tile-k .letter{color:var(--red);text-shadow:0 0 14px rgba(247,239,226,.9)}
+
+/* Motto, typed out under the hero */
+.motto{padding:clamp(56px,9vw,112px) 0;text-align:center;background:#fff}
+.motto-line{display:grid;margin:0;font:800 clamp(40px,7vw,80px)/1.08 var(--head);letter-spacing:-.015em;color:var(--ink)}
+.motto-line > span{grid-area:1/1}
+.motto-ghost{visibility:hidden}
+.motto-line.typing .motto-typed::after{content:"";display:inline-block;width:.07em;height:.85em;margin-left:.06em;vertical-align:-.08em;background:var(--red);animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Colour cards: no darker strip along the bottom */
+.pillar,.path{border-bottom:0}
+
+/* Logo lockup, header and footer */
+.brand{gap:14px}
+.brand .mark img{width:52px}
+.brand .lock,.lockup .lock{display:block;font:400 13px/1.35 var(--body);letter-spacing:0}
+.lock b{display:block;font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.lock small{display:block;font:400 13px/1.4 var(--body);color:var(--muted);letter-spacing:0;white-space:nowrap}
+.lockup{display:flex;align-items:center;gap:20px;color:#fff}
+.lockup .mark{margin:0}
+.lockup .mark img{width:76px}
+.lockup .lock b{font-size:16px}
+.lockup .lock small{font-size:15px;color:#CFCAC0;margin-top:4px}
+@media (max-width:420px){.brand{gap:12px}.brand .mark img{width:46px}.lock b{font-size:12px;letter-spacing:.08em}.lock small{font-size:12px}.lockup{gap:16px}.lockup .mark img{width:66px}.lockup .lock b{font-size:14px}.lockup .lock small{font-size:14px}}
+
+/* Keep the full menu on one line on smaller laptops */
+@media (min-width:1241px) and (max-width:1360px){.head-in{gap:12px}.site-head .nav{gap:0}.nav > a,.nav .dd > summary{padding-inline:6px;font-size:14.5px}.head-cta{margin-left:0}}

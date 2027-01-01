@@ -33,7 +33,7 @@
     "description": "Nomawele's own story of the abuse of power she faced at Parliament when she was 21, of speaking out, and of what it cost her. A book for anyone who has been told to stay quiet.",
     "cover": "/assets/covers/abortion-by-the-womb-of-democracy.jpg",
     "buy_link": "",
-    "featured": true
+    "featured": false
   },
   {
     "title": "African Teen Soul: The Africa We Want",
@@ -51,7 +51,7 @@
     "description": "Twenty-five teenagers from across Africa describe the Africa they want to live in. The fourth book in our African Teen Soul series.",
     "cover": "/assets/covers/african-teen-soul-the-africa-we-want.jpg",
     "buy_link": "",
-    "featured": true
+    "featured": false
   },
   {
     "title": "L'Afrique que nous voulons",
@@ -87,7 +87,7 @@
     "description": "Kwazi Njongo's story of growing up in Luqoqweni village in the Eastern Cape, winning spelling and quiz competitions, and chasing goals with faith and hard work.",
     "cover": "/assets/covers/memoirs-of-a-teen.jpg",
     "buy_link": "",
-    "featured": true
+    "featured": false
   },
   {
     "title": "African Teen Soul on Social Media Impact",
@@ -321,7 +321,7 @@
     "description": "A children's story in isiXhosa about books that flee a burning library, and why reading matters.",
     "cover": "/assets/covers/zagqotsa-iincwadi.jpg",
     "buy_link": "",
-    "featured": false
+    "featured": true
   },
   {
     "title": "Imivila Yemphilo",
@@ -339,7 +339,7 @@
     "description": "A collection of short stories about young lives.",
     "cover": "/assets/covers/imivila-yemphilo.jpg",
     "buy_link": "",
-    "featured": false
+    "featured": true
   },
   {
     "title": "Unspoken Shame",
@@ -357,7 +357,7 @@
     "description": "A poetry collection by Unako Mbulawa.",
     "cover": "/assets/covers/unspoken-shame.jpg",
     "buy_link": "",
-    "featured": false
+    "featured": true
   },
   {
     "title": "Corridors of Freedom",

@@ -234,3 +234,21 @@
   var y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
 })();
+
+// Motto types itself out when it scrolls into view
+(function () {
+  var line = document.querySelector('.motto-line');
+  if (!line || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var out = line.querySelector('.motto-typed'), text = line.getAttribute('data-type'), i = 0;
+  out.textContent = '';
+  var io = new IntersectionObserver(function (seen) {
+    if (!seen[0].isIntersecting) return;
+    io.disconnect();
+    line.classList.add('typing');
+    (function next() {
+      out.textContent = text.slice(0, ++i);
+      if (i < text.length) setTimeout(next, 75);
+    })();
+  }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+  io.observe(line);
+})();

@@ -163,7 +163,7 @@ def header(path):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
 <div class="wrap head-in">
-<a class="brand" href="/" aria-label="{NAME}, home"><span class="mark"><img src="/assets/img/ktp-mark-clean.png" alt="" width="56" height="41"><sup class="tm">®</sup></span><span>KwaziThina<small>Publishers</small></span></a>
+<a class="brand" href="/" aria-label="{NAME}, home"><span class="mark"><img src="/assets/img/ktp-mark-clean.png" alt="" width="52" height="38"><sup class="tm">®</sup></span><span class="lock"><b>KwaziThina Publishers</b><small>Let Africa tell her stories.</small></span></a>
 <nav class="nav" aria-label="Main">
 <a href="/"{cur("/", True)}>Home</a>
 <a href="/about/"{cur("/about/")}>About KTP</a>
@@ -198,10 +198,9 @@ def footer():
 <div class="wrap">
 <div class="foot-grid">
 <div>
-<div class="foot-brand"><img class="logo-full" src="/assets/img/ktp-logo.png" alt="KwaziThina Publishers, Let Africa Tell Her Stories (registered trademark)" width="220" height="153"></div>
+<div class="foot-brand lockup"><span class="mark"><img src="/assets/img/ktp-mark-clean.png" alt="" width="76" height="55"><sup class="tm">®</sup></span><span class="lock"><b>KwaziThina Publishers</b><small>Let Africa tell her stories.</small></span></div>
 <p class="foot-desc">{DESCRIPTOR}</p>
 <p>{POSITIONING}</p>
-<p class="foot-slogan">{SLOGAN}</p>
 <div class="socials">{soc}</div>
 </div>
 <div><h2>KTP</h2><ul>
@@ -434,7 +433,8 @@ def milestones():
 # ---------------------------------------------------------------- home
 
 def home():
-    featured = [b for b in BOOKS if b.get("featured")][:4] or BOOKS[:4]
+    order = ["Bank Your Story", "Zagqotsa Iincwadi", "Imivila Yemphilo", "Unspoken Shame"]
+    featured = sorted([b for b in BOOKS if b.get("featured")], key=lambda b: order.index(b["title"]) if b["title"] in order else 99)[:4] or BOOKS[:4]
     shown_authors = [AUTH[s] for s in ("nomawele-njongo", "kwazi-njongo", "thina-njongo", "zongezile-matshoba") if s in AUTH]
     body = f'''<section class="hero pattern">
 <div class="wrap hero-grid">
@@ -448,10 +448,12 @@ def home():
 <div class="tile tile-k duo duo-red" data-rv style="--img:url('/assets/photos/home-1.jpg')"><span class="letter" aria-hidden="true">K</span></div>
 <div class="tile tile-t duo duo-blue" data-rv style="--img:url('/assets/photos/home-2.jpg')"><span class="letter" aria-hidden="true">T</span></div>
 <div class="tile tile-p duo duo-yellow" data-rv style="--img:url('/assets/photos/home-3.jpg')"><span class="letter" aria-hidden="true">P</span></div>
-<div class="inst-card"><b>Est. 2019</b><span>Luqoqweni, Lusikisiki, Mpondoland</span><span class="slogan">{SLOGAN}</span></div>
+<div class="inst-card"><b>Est. 2019</b><span>Luqoqweni, Lusikisiki, Mpondoland</span></div>
 </div>
 </div>
 </section>
+
+<section class="motto"><div class="wrap"><p class="motto-line" data-type="{SLOGAN}"><span class="motto-ghost">{SLOGAN}</span><span class="motto-typed" aria-hidden="true">{SLOGAN}</span></p></div></section>
 
 <section class="sec" id="who"><div class="wrap split">
 <div>{ph("about", "Women in traditional dress at a KTP event", "", ";aspect-ratio:4/5")}</div>
