@@ -405,17 +405,19 @@ PGROUPS = [("strategic", "Strategic partners"), ("programme", "Programme partner
            ("exhibitor", "Exhibitors and supporters"), ("media", "Media and knowledge partners")]
 
 def partners_block():
-    groups = []
-    for key, label in PGROUPS:
-        tiles = []
-        for p in [p for p in PARTNERS if p.get("group") == key]:
-            name = e(p["name"])
-            mark = f'<img src="{e(p["logo"])}" alt="{name}" loading="lazy">' if exists(p.get("logo")) else f"<b>{name}</b>"
-            work = f'<span>{e(p["work"])}</span>' if p.get("work") else ""
-            tiles.append(f'<li class="ptile">{mark}{work}</li>')
-        if tiles:
-            groups.append(f'<div class="pgroup"><h3>{label}</h3><ul class="ptiles">{"".join(tiles)}</ul></div>')
-    return f'<div class="pgroups">{"".join(groups)}</div>'
+    """One cluster of partner logos; anyone without a logo is named in a single line under it."""
+    order = [g for g, _ in PGROUPS]
+    seen, logos, names = set(), [], []
+    for p in sorted(PARTNERS, key=lambda p: order.index(p["group"]) if p.get("group") in order else 99):
+        logo = p.get("logo")
+        if exists(logo):
+            if logo not in seen:
+                seen.add(logo)
+                logos.append(f'<li><img src="{e(logo)}" alt="{e(p["name"])}" loading="lazy"></li>')
+        else:
+            names.append(e(p["name"]))
+    also = f'<p class="logo-also">Also with us: {", ".join(names)}.</p>' if names else ""
+    return f'<div class="logo-wall"><ul>{"".join(logos)}</ul></div>{also}'
 
 MILESTONES = [
     ("2019", "KTP is established in Luqoqweni, Lusikisiki, Mpondoland."),

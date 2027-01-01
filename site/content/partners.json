@@ -3,7 +3,7 @@
     "name": "Brand South Africa",
     "group": "strategic",
     "work": "KTP Lit Gala 2024 and Funda Mpondo (Play Your Part)",
-    "logo": ""
+    "logo": "/assets/partners/brand-south-africa.png"
   },
   {
     "name": "Amaro Literacy Mission",
@@ -15,25 +15,25 @@
     "name": "Department of Sport, Arts and Culture",
     "group": "institutional",
     "work": "Publishing Hub participation",
-    "logo": ""
+    "logo": "/assets/partners/nhc.png"
   },
   {
     "name": "National Heritage Council",
     "group": "institutional",
     "work": "Funda Mpondo",
-    "logo": ""
+    "logo": "/assets/partners/nhc.png"
   },
   {
     "name": "Walter Sisulu University",
     "group": "institutional",
     "work": "Funda Mpondo and KTP Lit Gala",
-    "logo": ""
+    "logo": "/assets/partners/wsu.png"
   },
   {
     "name": "Department of Education",
     "group": "institutional",
     "work": "Funda Mpondo and school programmes",
-    "logo": ""
+    "logo": "/assets/partners/ec-education.png"
   },
   {
     "name": "Align With God's Purpose NPO",
@@ -51,7 +51,7 @@
     "name": "Magwa Tea SA",
     "group": "exhibitor",
     "work": "KTP Lit Gala",
-    "logo": ""
+    "logo": "/assets/partners/magwa.png"
   },
   {
     "name": "Nase Construction",
@@ -69,90 +69,90 @@
     "name": "Isimpondo Language Board",
     "group": "institutional",
     "work": "Independent language body, working with Funda Mpondo",
-    "logo": ""
+    "logo": "/assets/partners/isimpondo.png"
   },
   {
     "name": "O.R. Tambo District Municipality",
     "group": "institutional",
     "work": "",
-    "logo": ""
+    "logo": "/assets/partners/or-tambo.png"
   },
   {
     "name": "Ingquza Hill Local Municipality",
     "group": "institutional",
     "work": "",
-    "logo": ""
+    "logo": "/assets/partners/ingquza-hill.png"
   },
   {
     "name": "Port St Johns Municipality",
     "group": "institutional",
     "work": "",
-    "logo": ""
+    "logo": "/assets/partners/port-st-johns.png"
   },
   {
     "name": "Standard Bank",
     "group": "programme",
     "work": "",
-    "logo": ""
+    "logo": "/assets/partners/standard-bank.png"
   },
   {
     "name": "Superspar Seven Oaks",
     "group": "programme",
     "work": "",
-    "logo": ""
+    "logo": "/assets/partners/superspar.png"
   },
   {
     "name": "Boxer Superstores",
     "group": "programme",
     "work": "",
-    "logo": ""
+    "logo": "/assets/partners/boxer.png"
   },
   {
     "name": "Topus",
     "group": "exhibitor",
     "work": "Exhibitor",
-    "logo": ""
+    "logo": "/assets/partners/topus.png"
   },
   {
     "name": "Charmza Literary Club",
     "group": "exhibitor",
     "work": "Exhibitor",
-    "logo": ""
+    "logo": "/assets/partners/charmza.png"
   },
   {
     "name": "Eastern Cape Voice",
     "group": "media",
     "work": "Media partner",
-    "logo": ""
+    "logo": "/assets/partners/ec-voice.png"
   },
   {
     "name": "Coastal Herald",
     "group": "media",
     "work": "Media partner",
-    "logo": ""
+    "logo": "/assets/partners/coastal-herald.png"
   },
   {
     "name": "Izwi le Afrika",
     "group": "media",
     "work": "Media partner",
-    "logo": ""
+    "logo": "/assets/partners/izwi.png"
   },
   {
     "name": "Lusikisiki Jindaba",
     "group": "media",
     "work": "Media partner",
-    "logo": ""
+    "logo": "/assets/partners/jindaba.png"
   },
   {
     "name": "Lamakhosi Eye Opener",
     "group": "media",
     "work": "Media partner",
-    "logo": ""
+    "logo": "/assets/partners/lamakhosi.png"
   },
   {
     "name": "SYR South Radio",
     "group": "media",
     "work": "Media partner",
-    "logo": ""
+    "logo": "/assets/partners/syr.png"
   }
 ]
