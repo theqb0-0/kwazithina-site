@@ -721,3 +721,9 @@ dialog.viewer::backdrop{background:rgba(10,10,12,.92)}
 
 /* K takes the yellow of the P panel; T stays white on blue */
 .tile-k .letter{color:var(--yellow)}
+
+/* Our values: plain words in a lighter ink, no cards or colours */
+.values ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
+.values li,.values li:nth-child(n),.values li:nth-child(3n),.values li:nth-child(3n+2){background:none;border:0;border-radius:0;box-shadow:none;padding:0;font:400 20px/1.5 var(--body);color:#6B655B}
+@media (max-width:900px){.values ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.values ul{grid-template-columns:1fr}}
