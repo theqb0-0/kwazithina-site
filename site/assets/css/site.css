@@ -729,3 +729,9 @@ dialog.viewer::backdrop{background:rgba(10,10,12,.92)}
 @media (max-width:560px){.values ul{grid-template-columns:1fr}}
 .values{text-align:center}
 .values ul{justify-items:center;max-width:860px;margin-inline:auto}
+
+/* Our philosophy: same plain centred treatment as the values */
+.phil{background:none;color:var(--ink);text-align:center;padding:clamp(20px,3vw,32px) 0 0}
+.phil .kicker{justify-content:center;font:700 20px/1.3 var(--head);text-transform:none;letter-spacing:0;color:var(--ink)}
+.phil-q{font:400 clamp(20px,2.4vw,26px)/1.45 var(--body);color:#6B655B;max-width:34ch;margin:12px auto 0}
+.values{margin-top:48px}

@@ -293,7 +293,7 @@ def sec_head(kicker, title, lead="", btn="", kcls=""):
             + (f'<p class="lead">{lead}</p>' if lead else "") + f'</div>{btn}</div>')
 
 def on_page(links):
-    return '<nav class="on-page-nav" aria-label="On this page"><div class="wrap">' + "".join(f'<a href="#{i}">{e(t)}</a>' for i, t in links) + "</div></nav>"
+    return ""  # section tab bar removed at the owner's request; anchors still work
 
 # ---------------------------------------------------------------- shared blocks
 
