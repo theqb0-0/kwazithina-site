@@ -163,7 +163,7 @@ def header(path):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
 <div class="wrap head-in">
-<a class="brand" href="/" aria-label="{NAME}, home"><span class="mark"><img src="/assets/img/ktp-mark-clean.png" alt="" width="52" height="38"><sup class="tm">®</sup></span><span class="lock"><b>KwaziThina Publishers</b><small>Let Africa tell her stories.</small></span></a>
+<a class="brand" href="/" aria-label="{NAME}, home"><span class="mark"><img src="/assets/img/ktp-mark-clean.png" alt="" width="52" height="38"></span><span class="lock"><b>KwaziThina Publishers</b><small>Let Africa tell her stories.</small></span></a>
 <nav class="nav" aria-label="Main">
 <a href="/"{cur("/", True)}>Home</a>
 <a href="/about/"{cur("/about/")}>About KTP</a>
@@ -198,7 +198,7 @@ def footer():
 <div class="wrap">
 <div class="foot-grid">
 <div>
-<div class="foot-brand lockup"><span class="mark"><img src="/assets/img/ktp-mark-clean.png" alt="" width="76" height="55"><sup class="tm">®</sup></span><span class="lock"><b>KwaziThina Publishers</b><small>Let Africa tell her stories.</small></span></div>
+<div class="foot-brand lockup"><span class="mark"><img src="/assets/img/ktp-mark-clean.png" alt="" width="76" height="55"></span><span class="lock"><b>KwaziThina Publishers</b><small>Let Africa tell her stories.</small></span></div>
 <p class="foot-desc">{DESCRIPTOR}</p>
 <p>{POSITIONING}</p>
 <div class="socials">{soc}</div>
@@ -311,11 +311,13 @@ PILLARS = [
      ["Funda Mpondo International Literary Festival", "Literary conversations and book engagements", "Cultural exchange", "KTP Lit Gala"]),
 ]
 
+PILLAR_PIC = {"red": "publish", "blue": "schools", "yellow": "heritage", "ink": "conversations"}
+
 def pillars():
     out = []
     for col, icon, letter, title, href, lead, items in PILLARS:
         lis = "".join(f"<li>{ic('check')}<span>{e(x)}</span></li>" for x in items)
-        out.append(f'''<a class="pillar pillar-{col}" href="{href}" data-rv><span class="pl-top"><span class="p-ic">{ic(icon)}</span></span>
+        out.append(f'''<a class="pillar pillar-{col}" style="--img:url('/assets/photos/{PILLAR_PIC[col]}.jpg')" href="{href}" data-rv><span class="pl-top"><span class="p-ic">{ic(icon)}</span></span>
 <h3>{e(title)}</h3><p>{e(lead)}</p><ul>{lis}</ul><span class="p-go">Find out more {ic("arrow")}</span></a>''')
     return f'<div class="pillars">{"".join(out)}</div><p class="pillars-note">Four connected parts of one mandate: to publish, develop, preserve and share African stories and knowledge.</p>'
 
@@ -488,9 +490,9 @@ def home():
 <section class="sec wash research" id="research">{wash_img("funda-hero")}<div class="wrap">
 {sec_head("Research, language and heritage", "Documenting knowledge. Preserving language. Securing heritage.", "African knowledge lives in our languages, oral traditions and communities. Through Funda Mpondo we create space to research it, record it and pass it on.")}
 <div class="cards three on-dark">
-<a class="card dark" href="{LD}funda-mpondo/#research-day" data-rv><span class="sq yellow">{ic("search")}</span><h3>Funda Mpondo Research Day</h3><p>A scholarly programme where researchers, academics, writers and cultural practitioners present research and debate ideas.</p><span class="p-go">Research Day {ic("arrow")}</span></a>
-<a class="card dark" href="{LD}funda-mpondo/#heritage" data-rv><span class="sq">{ic("feather")}</span><h3>Language, culture and heritage</h3><p>African languages, oral traditions and cultural knowledge, recorded and celebrated.</p><span class="p-go">Language and heritage {ic("arrow")}</span></a>
-<a class="card dark" href="{LD}funda-mpondo/#language-board" data-rv><span class="sq blue">{ic("users")}</span><h3>IsiMpondo Language Board</h3><p>Funda Mpondo engages and collaborates with the Board in its work to develop and preserve isiMpondo.</p><span class="p-go">Our collaboration {ic("arrow")}</span></a>
+<a class="card dark" style="--img:url('/assets/photos/research-day.jpg')" href="{LD}funda-mpondo/#research-day" data-rv><span class="sq yellow">{ic("search")}</span><h3>Funda Mpondo Research Day</h3><p>A scholarly programme where researchers, academics, writers and cultural practitioners present research and debate ideas.</p><span class="p-go">Research Day {ic("arrow")}</span></a>
+<a class="card dark" style="--img:url('/assets/photos/esigela.jpg')" href="{LD}funda-mpondo/#heritage" data-rv><span class="sq">{ic("feather")}</span><h3>Language, culture and heritage</h3><p>African languages, oral traditions and cultural knowledge, recorded and celebrated.</p><span class="p-go">Language and heritage {ic("arrow")}</span></a>
+<a class="card dark" style="--img:url('/assets/photos/about-side.jpg')" href="{LD}funda-mpondo/#language-board" data-rv><span class="sq blue">{ic("users")}</span><h3>IsiMpondo Language Board</h3><p>Funda Mpondo engages and collaborates with the Board in its work to develop and preserve isiMpondo.</p><span class="p-go">Our collaboration {ic("arrow")}</span></a>
 </div>
 </div></section>
 

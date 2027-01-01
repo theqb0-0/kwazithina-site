@@ -797,3 +797,48 @@ dialog.viewer::backdrop{background:rgba(10,10,12,.92)}
 
 /* Keep the full menu on one line on smaller laptops */
 @media (min-width:1241px) and (max-width:1360px){.head-in{gap:12px}.site-head .nav{gap:0}.nav > a,.nav .dd > summary{padding-inline:6px;font-size:14.5px}.head-cta{margin-left:0}}
+
+/* Photo tiles: the picture is the card, words sit on a fade */
+.acard,.icard,.news-card,.pillar,.card.dark{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px;padding:0;margin:0;background:#1d1b19;border:0;border-radius:0;box-shadow:none;color:#fff;text-decoration:none}
+.acard:hover,.icard:hover,.pillar:hover,.card.dark:hover{box-shadow:none;color:#fff;background-color:#1d1b19}
+.pillar::before,.card.dark::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover;transition:transform .4s}
+.acard::after,.icard::after,.news-card::after,.pillar::after,.card.dark::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(12,10,8,0) 30%,rgba(12,10,8,.62) 58%,rgba(12,10,8,.94) 100%)}
+.pillar::after,.card.dark::after{z-index:-1}
+.pillar:hover::before,.card.dark:hover::before{transform:scale(1.04)}
+.acard > .a-photo,.icard > .ph,.news-card > .nc-img{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;aspect-ratio:auto!important;z-index:0}
+.news-card .nc-img.is-cover{padding:0}
+.news-card .nc-img.is-cover img{object-fit:cover;object-position:top}
+.acard .a-cover{display:block;padding:0}
+.acard .a-cover .cover{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transform:none;background-position:top center}
+.acard .ac-body,.icard .ic-body,.news-card .nc-body{position:relative;z-index:2;flex:none;background:none;padding:22px;color:#fff}
+.pillar,.card.dark{padding:22px;gap:10px}
+.acard h3,.icard h3,.news-card h3,.news-card h3 a,.pillar h3,.card.dark h3,.acard p,.icard p,.news-card p,.news-card time,.news-card .nc-meta span,.news-card .link-arrow,.icard .since,.ac-n,.icard .p-go{color:#fff}
+.pillar ul,.pillar .p-ic,.pillar .pl-top,.card.dark .sq{display:none}
+.pillar > *,.card.dark > *{margin-top:0}
+.pillar .p-go{margin-top:6px;color:#fff}
+.pillar-yellow,.pillar-yellow:hover{color:#fff}
+
+/* Text-only blocks lose the box altogether */
+.card:not(.dark),.comp,.pack,.event,.highlight{background:none;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0}
+.card:not(.dark):hover,.comp:hover{box-shadow:none;transform:none}
+.logo-wall{background:none;box-shadow:none;padding:0}
+.logo-wall img{mix-blend-mode:multiply}
+
+/* Buttons: always solid, fully rounded */
+.btn,.chip,.share a,.share button{border:0;border-radius:999px}
+.btn{padding:15px 26px}
+.btn-sm{padding:11px 18px}
+.btn-line{background:var(--ink);color:#fff}
+.btn-line:hover{background:#000;color:#fff}
+.btn-ghost,.btn-white,.wash .btn-line,.cta-band .btn-line{background:#fff;color:var(--ink)}
+.btn-ghost:hover,.btn-white:hover,.wash .btn-line:hover,.cta-band .btn-line:hover{background:var(--cream);color:var(--ink)}
+.chip{background:#EFE6D6}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* No red lettering */
+.hero h1 .accent,.accent,.philosophy,.role-dark,.stat b{color:var(--ink)}
+.nav a[aria-current="page"],.nav .dd.is-current > summary,.timeline b,.milestones b,.news-item time{color:var(--blue)}
+.pill-red{background:var(--blue-lt);color:var(--blue)}
+.step-panel li .ic,.pack li .ic,.ticks li .ic,.faq summary .ic,.sch-col h3 .ic,.svc li .ic,.sq{color:var(--blue)}
+.motto-line.typing .motto-typed::after{background:var(--blue)}
+.empty{border:0;background:none;padding:12px 0;text-align:left}
