@@ -719,7 +719,5 @@ dialog.viewer::backdrop{background:rgba(10,10,12,.92)}
 .values li:nth-child(3n+2){border-top-color:var(--blue);box-shadow:var(--soft),0 12px 28px -12px rgba(20,54,205,.30)}
 .values li:nth-child(3n){border-top-color:var(--yellow-dk);box-shadow:var(--soft),0 12px 28px -12px rgba(217,152,30,.40)}
 
-/* Red and blue panels get the same readable duotone as the yellow one */
-.tile.duo-red::before{filter:grayscale(1) brightness(1.4) contrast(1.15)}
-.tile.duo-blue::before{filter:grayscale(1) brightness(2) contrast(1.15)}
-.tile.duo-blue{background-color:#2448E8}
+/* K matches the dark P; T stays white on blue */
+.tile-k .letter{color:var(--ink)}
