@@ -719,5 +719,5 @@ dialog.viewer::backdrop{background:rgba(10,10,12,.92)}
 .values li:nth-child(3n+2){border-top-color:var(--blue);box-shadow:var(--soft),0 12px 28px -12px rgba(20,54,205,.30)}
 .values li:nth-child(3n){border-top-color:var(--yellow-dk);box-shadow:var(--soft),0 12px 28px -12px rgba(217,152,30,.40)}
 
-/* K matches the dark P; T stays white on blue */
-.tile-k .letter{color:var(--ink)}
+/* K takes the yellow of the P panel; T stays white on blue */
+.tile-k .letter{color:var(--yellow)}
