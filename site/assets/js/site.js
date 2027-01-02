@@ -7,7 +7,7 @@
   if (!reduce) root.classList.add('motion');
   var hasIO = 'IntersectionObserver' in window;
 
-  var WHATSAPP = '27614461891';
+  var WHATSAPP = '27793061668';
   var EMAIL = 'info@kwazithina.co.za';
 
   function esc(s) {
@@ -198,7 +198,7 @@
     var status = form.querySelector('.form-status');
     var btn = form.querySelector('button[type="submit"]');
     var say = function (m) { if (status) status.textContent = m; };
-    var fail = 'Sorry, the message did not send. Please email ' + EMAIL + ' or WhatsApp +27 61 446 1891.';
+    var fail = 'Sorry, the message did not send. Please email ' + EMAIL + ' or message us on WhatsApp.';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;

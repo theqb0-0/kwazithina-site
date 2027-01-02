@@ -954,3 +954,4 @@ html{-webkit-tap-highlight-color:transparent}
 }
 /* tall logo needs a bit more height to be readable */
 .logo-wall img[src*="ecpacc"]{max-height:104px}
+.logo-wall img[src*="inkonjane"]{max-width:230px}

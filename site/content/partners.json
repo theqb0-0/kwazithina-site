@@ -178,5 +178,11 @@
     "group": "media",
     "work": "Media partner",
     "logo": "/assets/partners/message-media-film.png"
+  },
+  {
+    "name": "Inkonjane Community Radio",
+    "group": "media",
+    "work": "Media partner",
+    "logo": "/assets/partners/inkonjane.png"
   }
 ]

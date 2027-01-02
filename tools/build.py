@@ -26,10 +26,9 @@ SLOGAN = "Let Africa Tell Her Stories."
 POSITIONING = ("Advancing African literature, developing literary voices, preserving knowledge and creating platforms "
                "through which African stories and intellectual expression can reach the world.")
 EMAIL = "info@kwazithina.co.za"
-WA = "27614461891"
-WA_SHOW = "+27 61 446 1891"
-TEL = "+27793061668"
-TEL_SHOW = "+27 79 306 1668"
+WA = "27793061668"  # WhatsApp only, never shown as text
+TEL = "+27614461891"
+TEL_SHOW = "+27 61 446 1891"
 ADDRESS = "Mzintlava A/A, Luqoqweni Section C, Lusikisiki, Eastern Cape, 4820"
 
 ICONS = {
@@ -210,7 +209,7 @@ def footer():
 <div><h2>Get in touch</h2><ul>
 <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
 <li><a href="tel:{TEL}">{TEL_SHOW}</a></li>
-<li><a href="https://wa.me/{WA}">WhatsApp {WA_SHOW}</a></li>
+<li><a href="https://wa.me/{WA}">WhatsApp us</a></li>
 <li>{e(ADDRESS)}</li>
 </ul></div>
 </div>
@@ -721,7 +720,7 @@ def publishing():
 <div><p class="kicker">Publishing enquiry</p><h2 class="mt-s">Tell us about your book</h2>
 <p class="lead mt-s">We reply within two working days to arrange a consultation. You can also reach us on WhatsApp.</p>
 <ul class="contact-list mt-m">
-<li><span class="sq">{ic("chat")}</span><div><b>WhatsApp</b><a href="https://wa.me/{WA}?text={quote("Hello KwaziThina, I would like to publish a book.")}" target="_blank" rel="noopener">{WA_SHOW}</a></div></li>
+<li><span class="sq">{ic("chat")}</span><div><b>WhatsApp</b><a href="https://wa.me/{WA}?text={quote("Hello KwaziThina, I would like to publish a book.")}" target="_blank" rel="noopener">Send us a message</a></div></li>
 <li><span class="sq blue">{ic("mail")}</span><div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
 </ul></div>
 <div>{form_open("Publishing services")}
@@ -1135,7 +1134,7 @@ def contact():
 <ul class="contact-list mt-m">
 <li><span class="sq blue">{ic("mail")}</span><div><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></div></li>
 <li><span class="sq">{ic("phone")}</span><div><b>Phone</b><a href="tel:{TEL}">{TEL_SHOW}</a></div></li>
-<li><span class="sq yellow">{ic("chat")}</span><div><b>WhatsApp</b><a href="https://wa.me/{WA}" target="_blank" rel="noopener">{WA_SHOW}</a></div></li>
+<li><span class="sq yellow">{ic("chat")}</span><div><b>WhatsApp</b><a href="https://wa.me/{WA}" target="_blank" rel="noopener">Send us a message</a></div></li>
 <li><span class="sq ink">{ic("pin")}</span><div><b>Visit</b>{e(ADDRESS)}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Luqoqweni%2C%20Lusikisiki%2C%20Eastern%20Cape" target="_blank" rel="noopener">Open in Google Maps</a></div></li>
 </ul>
 <div class="btns mt-m">{"".join(f'<a class="btn btn-line btn-sm" href="{u}" target="_blank" rel="noopener">{ic(k)} {n}</a>' for k, n, u in SOCIAL)}</div>
