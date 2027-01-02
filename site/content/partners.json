@@ -54,10 +54,10 @@
     "logo": "/assets/partners/magwa.png"
   },
   {
-    "name": "Nase Construction",
+    "name": "Nase Construction Group",
     "group": "exhibitor",
     "work": "KTP Lit Gala",
-    "logo": ""
+    "logo": "/assets/partners/nase.png"
   },
   {
     "name": "Gandundu Lodge",
@@ -114,12 +114,6 @@
     "logo": "/assets/partners/topus.png"
   },
   {
-    "name": "Charmza Literary Club",
-    "group": "exhibitor",
-    "work": "Exhibitor",
-    "logo": "/assets/partners/charmza.png"
-  },
-  {
     "name": "Eastern Cape Voice",
     "group": "media",
     "work": "Media partner",
@@ -154,5 +148,35 @@
     "group": "media",
     "work": "Media partner",
     "logo": "/assets/partners/syr.png"
+  },
+  {
+    "name": "Fikie's",
+    "group": "exhibitor",
+    "work": "",
+    "logo": "/assets/partners/fikies.png"
+  },
+  {
+    "name": "Bags on Call Events",
+    "group": "exhibitor",
+    "work": "",
+    "logo": "/assets/partners/bags-on-call.png"
+  },
+  {
+    "name": "Pondoland Times",
+    "group": "media",
+    "work": "Media partner",
+    "logo": "/assets/partners/pondoland-times.png"
+  },
+  {
+    "name": "Eastern Cape Provincial Arts and Culture Council",
+    "group": "institutional",
+    "work": "",
+    "logo": "/assets/partners/ecpacc.png"
+  },
+  {
+    "name": "Message Media Film",
+    "group": "media",
+    "work": "Media partner",
+    "logo": "/assets/partners/message-media-film.png"
   }
 ]

@@ -288,24 +288,6 @@
     "featured": false
   },
   {
-    "title": "White Only",
-    "slug": "white-only",
-    "author": "Chenoa",
-    "author_pages": "chenoa",
-    "category": "poetry",
-    "format": "print",
-    "edition": "",
-    "language": "English",
-    "isbn": "",
-    "status": "available",
-    "price": 100,
-    "sale_price": 70,
-    "description": "Poems about social justice and cultural diversity, drawn from the writer's time as a volunteer in South Africa.",
-    "cover": "/assets/covers/whites-only.jpg",
-    "buy_link": "",
-    "featured": false
-  },
-  {
     "title": "Zagqotsa Iincwadi",
     "slug": "zagqotsa-iincwadi",
     "author": "Zongezile Matshoba",
