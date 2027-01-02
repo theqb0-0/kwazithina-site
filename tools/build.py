@@ -360,7 +360,6 @@ def book_card(b):
     p = price_html(b)
     return f'''<article class="book" data-tags="{e(tags)}">
 <a class="book-open" href="{href}" aria-label="{e(b["title"])}: details">{cover_html(b)}</a>
-<p class="book-meta"><span class="fmt">{fmt_label(b)}</span>{status_html(b)}</p>
 <h3><a href="{href}">{e(b["title"])}</a></h3>
 {f'<p class="by">{e(b["author"])}</p>' if b.get("author") else ""}
 {f'<p class="cost">{p}</p>' if p else ""}
@@ -910,7 +909,7 @@ def atabi():
 </div></section>
 <section class="sec sec-soft"><div class="wrap">
 {sec_head("Participation", "ATABI 2024 in numbers")}
-<div class="stats on-dark">
+<div class="stats">
 <div class="stat"><b>164</b><span>Stories entered</span></div>
 <div class="stat"><b>30</b><span>African countries and the diaspora</span></div>
 <div class="stat"><b>50</b><span>Writers published: 25 in English, 25 in French</span></div>

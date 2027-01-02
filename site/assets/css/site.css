@@ -835,12 +835,8 @@ dialog.viewer::backdrop{background:rgba(10,10,12,.92)}
 .chip{background:#EFE6D6}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
 
-/* No red lettering */
-.hero h1 .accent,.accent,.philosophy,.role-dark,.stat b{color:var(--ink)}
-.nav a[aria-current="page"],.nav .dd.is-current > summary,.timeline b,.milestones b,.news-item time{color:var(--blue)}
-.pill-red{background:var(--blue-lt);color:var(--blue)}
-.step-panel li .ic,.pack li .ic,.ticks li .ic,.faq summary .ic,.sch-col h3 .ic,.svc li .ic,.sq{color:var(--blue)}
-.motto-line.typing .motto-typed::after{background:var(--blue)}
+/* Photo cards: words stay white, never red */
+.acard :is(h3,p,span,time,b),.icard :is(h3,p,span,time,b),.news-card :is(h3,h3 a,p,span,time,b),.pillar :is(h3,p,span,b),.card.dark :is(h3,p,span,b){color:#fff}
 .empty{border:0;background:none;padding:12px 0;text-align:left}
 
 /* K panel: off-white with a wash of the brand red */
@@ -892,3 +888,7 @@ dialog.viewer::backdrop{background:rgba(10,10,12,.92)}
 /* very wide logos need more room to stay readable */
 .logo-wall img[src*="amaro"],.logo-wall img[src*="port-st-johns"]{max-width:230px}
 @media (max-width:560px){.logo-wall img[src*="amaro"],.logo-wall img[src*="port-st-johns"]{max-width:200px}}
+/* View book: soft black */
+.book .link-arrow{color:#4A4A52}
+/* No blue box on tap. Keyboard focus outlines stay. */
+html{-webkit-tap-highlight-color:transparent}
