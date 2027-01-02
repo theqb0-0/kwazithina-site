@@ -957,8 +957,25 @@ html{-webkit-tap-highlight-color:transparent}
 .logo-wall img[src*="inkonjane"]{max-width:230px}
 /* T in a light blue that reads on the blue panel */
 .tile-t .letter{color:#9DB4FF;text-shadow:none}
-/* Phone page photos: same layout, the picture slowly pans so all of it is seen */
-@media (max-width:640px) and (prefers-reduced-motion:no-preference){
-.page-hero > .wash-img{animation:hero-pan 9s ease-in-out .6s infinite alternate both}
+/* Phone page photos: start on the main subject, drift slowly across, settle back on it */
+@media (max-width:640px){
+.page-hero > .wash-img[style*="about-hero"]{--focus:47%}
+.page-hero > .wash-img[style*="atabi-hero"]{--focus:65%}
+.page-hero > .wash-img[style*="authors-hero"]{--focus:47%}
+.page-hero > .wash-img[style*="books-hero"]{--focus:71%}
+.page-hero > .wash-img[style*="contact-hero"]{--focus:47%}
+.page-hero > .wash-img[style*="funda-hero"]{--focus:50%}
+.page-hero > .wash-img[style*="gala-hero"]{--focus:65%}
+.page-hero > .wash-img[style*="gallery-hero"]{--focus:50%}
+.page-hero > .wash-img[style*="initiatives-hero"]{--focus:53%}
+.page-hero > .wash-img[style*="news-hero"]{--focus:26%}
+.page-hero > .wash-img[style*="privacy-hero"]{--focus:47%}
+.page-hero > .wash-img[style*="publish-hero"]{--focus:22%}
+.page-hero > .wash-img{background-position:var(--focus,50%) center,center}
 }
-@keyframes hero-pan{from{background-position:0% center,center}to{background-position:100% center,center}}
+@media (max-width:640px) and (prefers-reduced-motion:no-preference){
+.page-hero > .wash-img{animation:hero-pan 40s ease-in-out 2.5s 1 both}
+}
+@keyframes hero-pan{0%,100%{background-position:var(--focus,50%) center,center}28%{background-position:0% center,center}76%{background-position:100% center,center}}
+/* Gentle edge so white covers don't melt into the page */
+.cover.has-img{filter:drop-shadow(0 0 1px rgba(23,23,26,.38)) drop-shadow(0 3px 10px rgba(23,23,26,.10))}

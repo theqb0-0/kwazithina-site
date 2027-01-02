@@ -1048,7 +1048,7 @@ def gala():
 def news_page():
     present = {n.get("category") for n in NEWS}
     chips = "".join(f'<button type="button" class="chip" data-filter="{k}" aria-pressed="false">{e(t)}</button>' for k, t in NEWS_CATS if k in present)
-    body = f'''{page_hero("News &amp; Insights", "News &amp; Insights", "Announcements, book releases, programme and festival updates, recognition, and what others write about KTP.", "news-hero", "", [("/", "Home"), ("/news/", "News &amp; Insights")])}
+    body = f'''{page_hero("News &amp; Insights", "News &amp; Insights", "Announcements, book releases, programme and festival updates, recognition, and what others write about KTP.", "news-hero", "", [("/", "Home"), ("/news/", "News & Insights")])}
 <section class="sec"><div class="wrap">
 <div class="shelf-tools" role="group" aria-label="Show news by type" data-filter-for="newslist" hidden><button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>{chips}<span class="shelf-count" aria-live="polite"></span></div>
 <div class="news-grid" id="newslist">{"".join(news_card(n, "h2") for n in NEWS)}</div>
