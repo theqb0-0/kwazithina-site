@@ -3,19 +3,19 @@
     "name": "Brand South Africa",
     "group": "strategic",
     "work": "KTP Lit Gala 2024 and Funda Mpondo (Play Your Part)",
-    "logo": "/assets/partners/brand-south-africa.png"
+    "logo": "/assets/partners/brand-south-africa.svg"
   },
   {
     "name": "Amaro Literacy Mission",
     "group": "programme",
     "work": "KTP Lit Gala 2023 and book fairs in Soweto",
-    "logo": ""
+    "logo": "/assets/partners/amaro.png"
   },
   {
     "name": "Department of Sport, Arts and Culture",
     "group": "institutional",
     "work": "Publishing Hub participation",
-    "logo": "/assets/partners/nhc.png"
+    "logo": "/assets/partners/dsac.png"
   },
   {
     "name": "National Heritage Council",
@@ -63,7 +63,7 @@
     "name": "Gandundu Lodge",
     "group": "exhibitor",
     "work": "KTP Lit Gala",
-    "logo": ""
+    "logo": "/assets/partners/gandundu.png"
   },
   {
     "name": "Isimpondo Language Board",
@@ -138,7 +138,7 @@
     "logo": "/assets/partners/izwi.png"
   },
   {
-    "name": "Lusikisiki Jindaba",
+    "name": "Lusikisiki Iindaba",
     "group": "media",
     "work": "Media partner",
     "logo": "/assets/partners/jindaba.png"
@@ -150,7 +150,7 @@
     "logo": "/assets/partners/lamakhosi.png"
   },
   {
-    "name": "SYR South Radio",
+    "name": "SYR Sajonisi Youth Radio",
     "group": "media",
     "work": "Media partner",
     "logo": "/assets/partners/syr.png"
