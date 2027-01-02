@@ -955,3 +955,5 @@ html{-webkit-tap-highlight-color:transparent}
 /* tall logo needs a bit more height to be readable */
 .logo-wall img[src*="ecpacc"]{max-height:104px}
 .logo-wall img[src*="inkonjane"]{max-width:230px}
+/* T in a light blue that reads on the blue panel */
+.tile-t .letter{color:#9DB4FF;text-shadow:none}
