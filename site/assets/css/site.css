@@ -957,3 +957,8 @@ html{-webkit-tap-highlight-color:transparent}
 .logo-wall img[src*="inkonjane"]{max-width:230px}
 /* T in a light blue that reads on the blue panel */
 .tile-t .letter{color:#9DB4FF;text-shadow:none}
+/* Phone page photos: same layout, the picture slowly pans so all of it is seen */
+@media (max-width:640px) and (prefers-reduced-motion:no-preference){
+.page-hero > .wash-img{animation:hero-pan 9s ease-in-out .6s infinite alternate both}
+}
+@keyframes hero-pan{from{background-position:0% center,center}to{background-position:100% center,center}}
