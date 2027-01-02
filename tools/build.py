@@ -159,7 +159,6 @@ def header(path):
         return ' aria-current="page"' if on else ""
     in_ld = path.startswith(LD)
     dd = "".join(f'<a href="{u}"{" aria-current=page" if path == u else ""}>{e(t)}<span>{e(s)}</span></a>' for u, t, s in PROGRAMMES)
-    mob_ld = "".join(f'<a class="sub" href="{u}">{e(t)}</a>' for u, t, s in PROGRAMMES[1:])
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
 <div class="wrap head-in">
@@ -183,11 +182,10 @@ def header(path):
 <a href="/books/">Our Books</a>
 <a href="/authors/">Our Authors</a>
 <a href="{LD}">Literary Development</a>
-{mob_ld}
 <a href="/news/">News &amp; Insights</a>
 <a href="/gallery/">Gallery</a>
 <a href="/contact/">Contact</a>
-<a class="btn btn-red" href="/publishing/#enquire">Publish With Us {ic("arrow")}</a>
+<a href="/publishing/#enquire">Publish With Us</a>
 </nav></details>
 </div>
 </header>'''
@@ -631,14 +629,14 @@ STEPS = [
 ]
 
 def journey():
-    tabs = "".join(f'<button type="button" class="step-btn" role="tab" id="st-{i}" aria-controls="sp-{i}" aria-selected="{"true" if i == 0 else "false"}"><span class="n">{i + 1}</span><span>{e(t)}<small>{e(s)}</small></span></button>' for i, (t, s, l, inc, you) in enumerate(STEPS))
-    panels = "".join(f'''<div class="step-panel" role="tabpanel" id="sp-{i}" aria-labelledby="st-{i}"><p class="kicker">{e(s)} of 4</p><h3>{e(t)}</h3><p>{e(l)}</p>
+    outline = "".join(f'<li data-step="{i}"{" class=on" if i == 0 else ""}><b>{i + 1}</b><span>{e(t)}</span></li>' for i, (t, s, l, inc, you) in enumerate(STEPS))
+    panels = "".join(f'''<div class="step-panel" id="sp-{i}"><p class="kicker">{e(s)} of 4</p><h3>{e(t)}</h3><p>{e(l)}</p>
 <div class="step-cols"><div><h4>What we do</h4><ul>{"".join(f"<li>{ic('check')}<span>{e(x)}</span></li>" for x in inc)}</ul></div>
-<div><h4>What you provide</h4><ul class="you">{"".join(f"<li>{ic('arrow')}<span>{e(x)}</span></li>" for x in you)}</ul></div></div>
-<div class="bar" aria-hidden="true"><i style="width:{(i + 1) * 25}%"></i></div></div>''' for i, (t, s, l, inc, you) in enumerate(STEPS))
+<div><h4>What you provide</h4><ul class="you">{"".join(f"<li>{ic('arrow')}<span>{e(x)}</span></li>" for x in you)}</ul></div></div></div>''' for i, (t, s, l, inc, you) in enumerate(STEPS))
     return f'''<div class="journey" data-journey>
-<div class="steps" role="tablist" aria-label="The four steps of the publishing journey">{tabs}</div>
-<div>{panels}</div>
+<ol class="step-outline">{outline}</ol>
+<input class="step-range" type="range" min="0" max="3" step="1" value="0" aria-label="Move through the four publishing steps">
+<div class="step-track">{panels}</div>
 </div>'''
 
 def form_fields_common(prefix):
@@ -683,7 +681,7 @@ def publishing():
 {on_page([("how", "How it works"), ("services", "Services"), ("terms", "Costs and timing"), ("promise", "What we promise"), ("questions", "Questions"), ("enquire", "Enquire")])}
 
 <section class="sec sec-soft" id="how"><div class="wrap">
-{sec_head("The publishing journey", "Four steps, from manuscript to launch", "Tap each step to see what we do and what we need from you.")}
+{sec_head("The publishing journey", "Four steps, from manuscript to launch", "Swipe or slide to see what we do and what we need from you.")}
 {journey()}
 </div></section>
 

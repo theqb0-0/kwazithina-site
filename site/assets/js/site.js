@@ -91,29 +91,27 @@
     Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) here.observe(s); });
   }
 
-  /* The 90-day journey: one step at a time, as tabs */
+  /* The publishing journey: swipe the steps, or drag the progress bar */
   Array.prototype.forEach.call(document.querySelectorAll('[data-journey]'), function (box) {
-    var btns = box.querySelectorAll('[role="tab"]');
-    var panels = box.querySelectorAll('[role="tabpanel"]');
-    var bar = box.querySelector('.bar i');
-    function show(i, focus) {
-      Array.prototype.forEach.call(btns, function (b, j) {
-        b.setAttribute('aria-selected', j === i ? 'true' : 'false');
-        b.tabIndex = j === i ? 0 : -1;
-      });
-      Array.prototype.forEach.call(panels, function (p, j) { p.hidden = j !== i; });
-      if (bar) bar.style.width = ((i + 1) / btns.length * 100) + '%';
-      if (focus) btns[i].focus();
+    var track = box.querySelector('.step-track');
+    var range = box.querySelector('.step-range');
+    var items = box.querySelectorAll('.step-outline li');
+    var panels = track.children;
+    function mark(i) {
+      range.value = i;
+      range.style.setProperty('--fill', (i / (panels.length - 1) * 100) + '%');
+      range.setAttribute('aria-valuetext', 'Step ' + (i + 1) + ' of ' + panels.length);
+      Array.prototype.forEach.call(items, function (li, j) { li.classList.toggle('on', j === i); });
     }
-    Array.prototype.forEach.call(btns, function (b, i) {
-      b.addEventListener('click', function () { show(i); });
-      b.addEventListener('keydown', function (e) {
-        var k = e.key, n = btns.length;
-        if (k === 'ArrowDown' || k === 'ArrowRight') { e.preventDefault(); show((i + 1) % n, true); }
-        if (k === 'ArrowUp' || k === 'ArrowLeft') { e.preventDefault(); show((i - 1 + n) % n, true); }
-      });
-    });
-    show(0);
+    function go(i) { track.scrollTo({ left: panels[i].offsetLeft - panels[0].offsetLeft, behavior: 'smooth' }); mark(i); }
+    var timer;
+    track.addEventListener('scroll', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { mark(Math.round(track.scrollLeft / (panels[0].offsetWidth + 24))); }, 90);
+    }, { passive: true });
+    range.addEventListener('input', function () { go(+range.value); });
+    Array.prototype.forEach.call(items, function (li, i) { li.addEventListener('click', function () { go(i); }); });
+    mark(0);
   });
 
   /* Filters on the books and news pages. Every item is already on the page, so without JavaScript all of them show. */

@@ -892,3 +892,48 @@ dialog.viewer::backdrop{background:rgba(10,10,12,.92)}
 .book .link-arrow{color:#4A4A52}
 /* No blue box on tap. Keyboard focus outlines stay. */
 html{-webkit-tap-highlight-color:transparent}
+/* More red in the K panel */
+.tile-k.duo-red{background-color:#F2A9A4}
+.tile-k.duo::after{background:linear-gradient(155deg,rgba(228,4,12,.62),rgba(228,4,12,.34) 55%,rgba(228,4,12,.6))}
+.tile-k .letter{color:#fff;text-shadow:none}
+/* The motto is the star: lots of air, more above than below */
+.motto{padding:clamp(190px,24vw,280px) 20px clamp(140px,17vw,200px)}
+.motto-line{font-size:clamp(56px,10vw,124px);line-height:1.04}
+/* Publishing Hub note keeps its red line on the left */
+.highlight{border-top:0;border-left:8px solid var(--red);padding:6px 0 6px 20px}
+@media (max-width:640px){.highlight{padding:6px 0 6px 18px}}
+
+/* Phone menu: a small panel on the right, no lines */
+.mob-panel{left:auto;right:12px;top:calc(100% + 6px);width:min(260px,calc(100vw - 24px));padding:10px 0;border:0;border-radius:16px;box-shadow:0 14px 40px rgba(23,23,26,.18);max-height:calc(100vh - 96px)}
+.mob-panel a{border:0;padding:11px 22px;font:700 17px/1.3 var(--body)}
+.mob-panel a:hover{padding-left:22px}
+/* Publishing steps: plain outline, slider bar, swipeable steps */
+.journey{display:block}
+.step-outline{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 20px}
+.step-outline li{display:flex;gap:10px;color:var(--muted);font-weight:700;line-height:1.3;cursor:pointer}
+.step-outline li.on{color:var(--ink)}
+@media (max-width:760px){.step-outline{grid-template-columns:1fr}}
+.step-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0 0 20px;background:transparent;cursor:pointer;--fill:0%}
+.step-range::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--blue) var(--fill),var(--sand) var(--fill))}
+.step-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:var(--blue);border:0}
+.step-range::-moz-range-track{height:8px;border-radius:8px;background:var(--sand)}
+.step-range::-moz-range-progress{height:8px;border-radius:8px;background:var(--blue)}
+.step-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--blue);border:0}
+.step-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start}
+.step-track::-webkit-scrollbar{display:none}
+.journey .step-track .step-panel{flex:0 0 100%;scroll-snap-align:start;margin:0}
+/* Footer logo keeps its size on narrow desktop screens */
+.lockup .mark{flex:none}
+.lockup .lock{min-width:0}
+.lockup .lock b,.lockup .lock small{white-space:normal}
+/* Years in black */
+.timeline b,.milestones b{color:var(--ink)}
+/* Book labels */
+.fmt{border-radius:8px}
+.status{background:none;padding-inline:4px}
+/* Filter buttons: clear until chosen */
+.chip{background:transparent}
+.chip:hover{background:var(--sand)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+/* Contact icons in black */
+.contact-list .sq,.contact-list .sq .ic{color:var(--ink);background:none}
