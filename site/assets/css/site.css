@@ -895,7 +895,7 @@ html{-webkit-tap-highlight-color:transparent}
 /* More red in the K panel */
 .tile-k.duo-red{background-color:#F2A9A4}
 .tile-k.duo::after{background:linear-gradient(155deg,rgba(228,4,12,.62),rgba(228,4,12,.34) 55%,rgba(228,4,12,.6))}
-.tile-k .letter{color:#fff;text-shadow:none}
+.tile-k .letter{color:#8E0207;text-shadow:none}
 /* The motto is the star: lots of air, more above than below */
 .motto{padding:clamp(190px,24vw,280px) 20px clamp(140px,17vw,200px)}
 .motto-line{font-size:clamp(56px,10vw,124px);line-height:1.04}
@@ -937,3 +937,10 @@ html{-webkit-tap-highlight-color:transparent}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
 /* Contact icons in black */
 .contact-list .sq,.contact-list .sq .ic{color:var(--ink);background:none}
+/* Book covers always show whole, never cropped */
+.cover{aspect-ratio:7/10}
+.cover.has-img{background-color:transparent;background-size:contain}
+.acard .a-cover .cover{background-size:contain;background-position:top center;background-color:transparent}
+/* K panel: a lighter red behind the darker letter */
+.tile-k.duo-red{background-color:#F8C6C2}
+.tile-k.duo::after{background:linear-gradient(155deg,rgba(228,4,12,.42),rgba(228,4,12,.22) 55%,rgba(228,4,12,.4))}
