@@ -842,3 +842,50 @@ dialog.viewer::backdrop{background:rgba(10,10,12,.92)}
 .step-panel li .ic,.pack li .ic,.ticks li .ic,.faq summary .ic,.sch-col h3 .ic,.svc li .ic,.sq{color:var(--blue)}
 .motto-line.typing .motto-typed::after{background:var(--blue)}
 .empty{border:0;background:none;padding:12px 0;text-align:left}
+
+/* K panel: off-white with a wash of the brand red */
+.tile-k.duo-red{background-color:#FBE6DF}
+.tile-k.duo::after{content:"";position:absolute;inset:0;z-index:1;mix-blend-mode:multiply;background:linear-gradient(155deg,rgba(228,4,12,.34),rgba(228,4,12,.07) 55%,rgba(228,4,12,.26))}
+@media (max-width:900px){.mosaic{margin-bottom:0}}
+
+/* Four steps: readable on the white page (was white on white) */
+.journey .step-btn{background:var(--cream);border:0;border-radius:14px;color:var(--ink)}
+.journey .step-btn:hover{background:#F3EADB}
+.journey .step-btn .n{background:#fff;color:var(--ink);border-radius:50%}
+.journey .step-btn[aria-selected="true"]{background:var(--ink);color:#fff}
+.journey .step-btn[aria-selected="true"] .n{background:var(--yellow);color:var(--ink)}
+.journey .step-panel{padding:0;background:none;box-shadow:none}
+.journey .bar i{background:var(--blue)}
+
+/* Timelines: extra notes stay under their title */
+.timeline li > span + span{grid-column:2;margin-top:-10px}
+
+/* Lists as open rows, not boxes */
+.svc li,.sch-list li{background:none;border-bottom:1px solid var(--line);padding-inline:0}
+
+/* Phones: give inner pages the same air as the home page */
+@media (max-width:640px){
+  .sec-head{margin-bottom:44px}
+  .sec p{line-height:1.75}
+  .sec p + p{margin-top:20px}
+  .split{gap:52px}
+  .sec .btns{margin-top:32px}
+  .sec h3{margin-bottom:12px}
+  .card:not(.dark),.comp,.pack,.event,.highlight{padding:40px 0}
+  .cards{gap:0}
+  .cards.on-dark,.cards.three:has(.icard){gap:14px}
+  .ticks{gap:20px}
+  .svc{grid-template-columns:1fr;gap:0}
+  .svc li{padding-block:22px}
+  .sch-list{gap:0}
+  .sch-list li{padding-block:18px}
+  .sch-col + .sch-col,.sch-photo{margin-top:36px}
+  .faq summary{padding-block:12px}
+  .timeline li,.milestones li{grid-template-columns:1fr;gap:8px;padding:28px 0}
+  .timeline li > span + span{grid-column:1;margin-top:6px}
+  .phil{padding-top:40px}
+  .values{margin-top:64px}
+  .values ul{gap:18px}
+  .journey{gap:40px}
+  .steps{gap:10px}
+}
